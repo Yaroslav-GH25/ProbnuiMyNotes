@@ -1,5 +1,24 @@
 ﻿
 document.addEventListener("DOMContentLoaded", () => {
+    // Обновляем названия конспектов на главном экране
+document.querySelectorAll(".note-card").forEach(card => {
+    const noteId = card.dataset.noteId;
+    if (!noteId) return;
+
+    const saved = localStorage.getItem(`mynotes_note_${noteId}`);
+    if (!saved) return;
+
+    try {
+        const data = JSON.parse(saved);
+        const title = card.querySelector(".note-info h3");
+
+        if (title && data.title) {
+            title.textContent = data.title;
+        }
+    } catch (error) {
+        console.error("Ошибка загрузки названия:", error);
+    }
+});
 
     // ==========================================
     // 1. ПОЛУЧЕНИЕ ЭЛЕМЕНТОВ HTML
