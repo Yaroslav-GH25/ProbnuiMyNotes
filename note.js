@@ -15,9 +15,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const exitButton = document.getElementById("exitNote");
 
     if (!noteName || !noteContent || !renameButton ||
-        !themeButton || !editButton || !exitButton) {
-        console.error("MyNotes: не найдены необходимые элементы note.html.");
-        return;
+    !themeButton || !editButton) {
+    console.error("Не найдены необходимые элементы note.html.");
+    return;
     }
 
     // ==========================================
@@ -87,6 +87,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // 5. КНОПКА «ВЫЙТИ»
     // ==========================================
 
+   // Кнопка выхода
+  if (exitButton) {
     exitButton.addEventListener("click", () => {
         window.location.href = "index.html";
     });
