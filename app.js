@@ -20,34 +20,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     
-// Переходы между экранами конспектов
 
-   const notesContainer = document.querySelector(".notes-container");
-
-   if (notesContainer) {
-     notesContainer.addEventListener("click", (event) => {
-
-        // Получаем карточку, по которой нажали
-        const noteCard = event.target.closest(".note-card");
-
-        if (!noteCard) return;
-
-        // Получаем ID выбранного конспекта
-        const noteId = noteCard.dataset.noteId;
-
-        if (!noteId) {
-            console.error("У конспекта отсутствует data-note-id");
-            return;
-        }
-
-        // Нажатие на кнопку ИИ
-        const chatButton = event.target.closest(".chat-button");
-
-        if (chatButton) {
-            window.location.href =
-                `chat.html?noteId=${encodeURIComponent(noteId)}`;
-            return;
-        }
+     
 
         // Нажатие на кнопку удаления — не открываем конспект
         const deleteButton = event.target.closest(".delete-button");
