@@ -572,4 +572,36 @@ body::after {
         width: 27px;
         height: 27px;
     }
+   /* Выпадающий список предметов */
+.note-theme-select {
+    display: block;
+    margin-top: 10px;
+    padding: 10px 14px;
+    border: 1px solid #dce3e8;
+    border-radius: 10px;
+    background: white;
+    color: #333;
+    font-size: 14px;
+    max-width: 220px;
+}
+
+.note-theme-select[hidden] {
+    display: none;
+}
+
+/* Название выбранного предмета */
+.note-theme-label {
+    display: block;
+    margin-top: 5px;
+    color: #777;
+    font-size: 13px;
+}
+
+/* Режим редактирования */
+.note-content.editing {
+    outline: 2px solid #a9c9ee;
+    outline-offset: -2px;
+    cursor: text;
+    white-space: pre-wrap;
+}
 }
