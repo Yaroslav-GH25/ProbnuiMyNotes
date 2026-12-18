@@ -1,6 +1,86 @@
 ﻿
 document.addEventListener("DOMContentLoaded", () => {
  // ======================================
+// ЗАГРУЗКА НАЗВАНИЯ И ТЕМЫ КОНСПЕКТОВ
+// ======================================
+
+document.querySelectorAll(".note-card").forEach(card => {
+
+    const noteId = card.dataset.noteId;
+
+    if (!noteId) return;
+
+    const titleElement = card.querySelector(".note-info h3");
+    const subtitleElement = card.querySelector(".note-info p");
+
+    if (!titleElement || !subtitleElement) return;
+
+    try {
+
+        const saved = localStorage.getItem(
+            `mynotes_note_${noteId}`
+        );
+
+        if (!saved) return;
+
+        const data = JSON.parse(saved);
+
+        // Меняем название
+        if (data.title) {
+            titleElement.textContent = data.title;
+        }
+
+        // Меняем школьный предмет
+        if (data.theme) {
+
+            const originalText = subtitleElement.textContent;
+
+            // Оставляем дату и время без изменений
+            const date = originalText
+                .split("•")
+                .pop()
+                .trim();
+
+            subtitleElement.textContent =
+                `${data.theme} • ${date}`;
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Ошибка загрузки данных конспекта:",
+            error
+        );
+
+    }
+
+});
+
+
+
+
+
+
+
+    
+
+    // ==========================================
+    // 1. ПОЛУЧЕНИЕ ЭЛЕМЕНТОВ HTML
+    // ==========================================
+
+    const profile = document.querySelector(".profile");
+    const logo = document.querySelector(".logo");
+    const username = document.querySelector(".username");
+
+    const status = document.querySelector(".status");
+    const microphoneButton = document.querySelector(".microphone-button");
+
+    const recorder = document.querySelector(".recorder");
+    const recorderTitle = recorder.querySelector("h1");
+    const recorderDescription = recorder.querySelector("p");
+
+    const notesContainer = document.querySelector(".notes-container");
+    // Загружаем сохранённые названия и темы конспектов
 // ======================================
 // ЗАГРУЗКА НАЗВАНИЯ И ТЕМЫ КОНСПЕКТОВ
 // ======================================
@@ -50,31 +130,6 @@ document.querySelectorAll(".note-card").forEach(card => {
     }
 
 });
-
-
-
-
-
-
-    
-
-    // ==========================================
-    // 1. ПОЛУЧЕНИЕ ЭЛЕМЕНТОВ HTML
-    // ==========================================
-
-    const profile = document.querySelector(".profile");
-    const logo = document.querySelector(".logo");
-    const username = document.querySelector(".username");
-
-    const status = document.querySelector(".status");
-    const microphoneButton = document.querySelector(".microphone-button");
-
-    const recorder = document.querySelector(".recorder");
-    const recorderTitle = recorder.querySelector("h1");
-    const recorderDescription = recorder.querySelector("p");
-
-    const notesContainer = document.querySelector(".notes-container");
-
 
     // ==========================================
     // 2. ПЕРЕМЕННЫЕ ЗАПИСИ
