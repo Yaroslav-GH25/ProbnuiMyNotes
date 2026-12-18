@@ -1,5 +1,65 @@
 ﻿
 document.addEventListener("DOMContentLoaded", () => {
+ // ======================================
+// ЗАГРУЗКА НАЗВАНИЯ И ТЕМЫ КОНСПЕКТОВ
+// ======================================
+
+document.querySelectorAll(".note-card").forEach(card => {
+
+    const noteId = card.dataset.noteId;
+
+    if (!noteId) return;
+
+    const titleElement = card.querySelector(".note-info h3");
+    const subtitleElement = card.querySelector(".note-info p");
+
+    if (!titleElement || !subtitleElement) return;
+
+    try {
+
+        const saved = localStorage.getItem(
+            `mynotes_note_${noteId}`
+        );
+
+        if (!saved) return;
+
+        const data = JSON.parse(saved);
+
+        // Меняем название
+        if (data.title) {
+            titleElement.textContent = data.title;
+        }
+
+        // Меняем школьный предмет
+        if (data.theme) {
+
+            const originalText = subtitleElement.textContent;
+
+            // Оставляем дату и время без изменений
+            const date = originalText
+                .split("•")
+                .pop()
+                .trim();
+
+            subtitleElement.textContent =
+                `${data.theme} • ${date}`;
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Ошибка загрузки данных конспекта:",
+            error
+        );
+
+    }
+
+});
+
+
+
+
+    
     // Обновляем названия конспектов на главном экране
 // Загружаем сохранённые названия и темы конспектов
 document.querySelectorAll(".note-card").forEach(card => {
