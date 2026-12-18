@@ -605,3 +605,49 @@ body::after {
     white-space: pre-wrap;
 }
 }
+
+
+
+
+
+.note-theme-menu {
+    position: absolute;
+    z-index: 1000;
+    width: 230px;
+    max-height: 260px;
+    overflow-y: auto;
+    margin-top: 10px;
+    padding: 7px;
+    background: white;
+    border: 1px solid #dce5f0;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.note-theme-menu[hidden] {
+    display: none;
+}
+
+.note-theme-option {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 9px;
+    background: white;
+    color: #172b50;
+    text-align: left;
+    cursor: pointer;
+}
+
+.note-theme-option:hover {
+    background: #edf4ff;
+}
+
+.note-theme-label {
+    display: block;
+    margin-top: 6px;
+    color: #6684b4;
+    font-size: 14px;
+}
+
