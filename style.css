@@ -10,6 +10,7 @@
 }
 
 :root {
+   color-scheme: light;
     --blue: #1677f9;
     --blue-light: #dceaff;
     --dark: #102750;
