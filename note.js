@@ -229,111 +229,97 @@ document.addEventListener("DOMContentLoaded", () => {
         "Другое"
     ];
 
-    // Создаём выпадающий список
-    const themeSelect = document.createElement("select");
+   
 
-    themeSelect.className = "note-theme-select";
+ // Создаём выпадающий список
+const themeMenu = document.createElement("div");
 
-    themeSelect.setAttribute(
-        "aria-label",
-        "Выберите предмет"
-    );
+themeMenu.className = "note-theme-menu";
+themeMenu.hidden = true;
 
-    subjects.forEach(subject => {
+// Создаём пункты списка
+subjects.forEach(subject => {
 
-        const option = document.createElement("option");
+    const item = document.createElement("button");
 
-        option.value = subject;
-        option.textContent = subject;
+    item.type = "button";
+    item.className = "note-theme-option";
+    item.textContent = subject;
 
-        themeSelect.appendChild(option);
+    item.addEventListener("click", () => {
 
-    });
+        let newTheme = subject;
 
-    themeSelect.hidden = true;
+        // Если выбрано «Другое»
+        if (subject === "Другое") {
 
-    themeButton.insertAdjacentElement(
-        "afterend",
-        themeSelect
-    );
+            newTheme = prompt("Введите свою тему:");
 
-    // Подпись выбранного предмета
-    const themeLabel = document.createElement("span");
-
-    themeLabel.id = "noteThemeLabel";
-    themeLabel.className = "note-theme-label";
-
-    const subtitle = document.querySelector(".note-subtitle");
-
-    if (subtitle) {
-        subtitle.appendChild(themeLabel);
-    }
-
-    function updateThemeLabel() {
-        themeLabel.textContent = noteData.theme
-            ? " • " + noteData.theme
-            : "";
-    }
-
-    themeSelect.value = subjects.includes(noteData.theme)
-        ? noteData.theme
-        : "Другое";
-
-    // Открытие и закрытие списка
-    themeButton.addEventListener("click", () => {
-
-        themeSelect.hidden = !themeSelect.hidden;
-
-        if (!themeSelect.hidden) {
-            themeSelect.focus();
-        }
-
-    });
-
-    // Сохранение предмета
-    themeSelect.addEventListener("change", () => {
-
-        let selectedTheme = themeSelect.value;
-
-        if (selectedTheme === "Другое") {
-
-            const customTheme = prompt(
-                "Введите название своей темы:"
-            );
-
-            if (customTheme === null || !customTheme.trim()) {
-                themeSelect.value = subjects.includes(noteData.theme)
-                    ? noteData.theme
-                    : "Другое";
+            if (newTheme === null || !newTheme.trim()) {
                 return;
             }
 
-            selectedTheme = customTheme.trim();
+            newTheme = newTheme.trim();
         }
 
-        if (selectedTheme.length > 60) {
+        if (newTheme.length > 60) {
             alert("Название темы слишком длинное.");
             return;
         }
 
         const oldTheme = noteData.theme;
 
-        noteData.theme = selectedTheme;
+        noteData.theme = newTheme;
 
         if (saveNote()) {
-
             updateThemeLabel();
-
-            themeSelect.hidden = true;
-
+            themeMenu.hidden = true;
         } else {
-
             noteData.theme = oldTheme;
-
         }
 
     });
 
+    themeMenu.appendChild(item);
+
+});
+
+// Добавляем список сразу после кнопки
+themeButton.insertAdjacentElement("afterend", themeMenu);
+
+// Создаём подпись предмета
+const themeLabel = document.createElement("span");
+
+themeLabel.className = "note-theme-label";
+themeLabel.id = "noteThemeLabel";
+
+themeButton.insertAdjacentElement("afterend", themeLabel);
+
+// Отображаем выбранный предмет
+function updateThemeLabel() {
+    themeLabel.textContent = noteData.theme
+        ? "Предмет: " + noteData.theme
+        : "";
+}
+
+// Открываем список одним нажатием
+themeButton.addEventListener("click", () => {
+
+    themeMenu.hidden = !themeMenu.hidden;
+
+});
+
+// Закрываем список при нажатии вне него
+document.addEventListener("click", (event) => {
+
+    if (
+        !themeButton.contains(event.target) &&
+        !themeMenu.contains(event.target)
+    ) {
+        themeMenu.hidden = true;
+    }
+
+});
 
      // ========================================
     // 9. РЕДАКТИРОВАНИЕ КОНСПЕКТА
