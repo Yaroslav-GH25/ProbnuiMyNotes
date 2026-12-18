@@ -1,9 +1,8 @@
-﻿
 document.addEventListener("DOMContentLoaded", () => {
 
-    // ==========================================
-    // 1. ПОЛУЧЕНИЕ ЭЛЕМЕНТОВ HTML
-    // ==========================================
+    // ========================================
+    // 1. ПОЛУЧАЕМ ЭЛЕМЕНТЫ СТРАНИЦЫ
+    // ========================================
 
     const noteName = document.getElementById("noteName");
     const noteDate = document.getElementById("noteDate");
@@ -13,10 +12,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const themeButton = document.getElementById("changeTheme");
     const editButton = document.getElementById("editNote");
 
-    // Кнопка выхода необязательна на этапе загрузки
-    const exitButton = document.getElementById("exitNote");
+    // В твоём HTML пока используется expand-button
+    const exitButton =
+        document.getElementById("exitNote") ||
+        document.querySelector(".expand-button");
 
-    // Проверяем только основные элементы
+    // Проверяем основные элементы
     if (
         !noteName ||
         !noteContent ||
@@ -24,16 +25,13 @@ document.addEventListener("DOMContentLoaded", () => {
         !themeButton ||
         !editButton
     ) {
-        console.error(
-            "MyNotes: проверь ID элементов в note.html."
-        );
+        console.error("MyNotes: проверь ID элементов в note.html.");
         return;
     }
 
-
-    // ==========================================
-    // 2. ПОЛУЧЕНИЕ ID КОНСПЕКТА
-    // ==========================================
+    // ========================================
+    // 2. ПОЛУЧАЕМ ID КОНСПЕКТА
+    // ========================================
 
     const urlParams = new URLSearchParams(
         window.location.search
@@ -41,65 +39,59 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const noteId = urlParams.get("noteId") || "demo-1";
 
-    // У каждого конспекта собственное хранилище
     const storageKey = `mynotes_note_${noteId}`;
 
+    // ========================================
+    // 3. ЗАГРУЗКА ДАННЫХ
+    // ========================================
 
-    // ==========================================
-    // 3. ЗАГРУЗКА И СОХРАНЕНИЕ ДАННЫХ
-    // ==========================================
-
-    function loadNote() {
+    function loadSavedNote() {
         try {
             const saved = localStorage.getItem(storageKey);
 
-            if (saved) {
-                const parsed = JSON.parse(saved);
+            if (!saved) return null;
 
-                if (
-                    parsed &&
-                    typeof parsed === "object" &&
-                    !Array.isArray(parsed)
-                ) {
-                    return parsed;
-                }
+            const data = JSON.parse(saved);
+
+            if (!data || typeof data !== "object") {
+                return null;
             }
 
-        } catch (error) {
-            console.error("Ошибка загрузки конспекта:", error);
-        }
+            return data;
 
-        return null;
+        } catch (error) {
+            console.error("Ошибка загрузки:", error);
+            return null;
+        }
     }
 
-    const initialTitle =
-        noteName.textContent.trim() || "Новый конспект";
-
-    const initialContent =
-        noteContent.textContent || "";
-
-    const initialDate =
-        noteDate ? noteDate.textContent.trim() : "";
-
-    const savedNote = loadNote();
+    const savedNote = loadSavedNote();
 
     let noteData = {
-        title: typeof savedNote?.title === "string"
-            ? savedNote.title
-            : initialTitle,
+        title:
+            typeof savedNote?.title === "string"
+                ? savedNote.title
+                : noteName.textContent.trim(),
 
-        theme: typeof savedNote?.theme === "string"
-            ? savedNote.theme
-            : "",
+        theme:
+            typeof savedNote?.theme === "string"
+                ? savedNote.theme
+                : "",
 
-        content: typeof savedNote?.content === "string"
-            ? savedNote.content
-            : initialContent,
+        content:
+            typeof savedNote?.content === "string"
+                ? savedNote.content
+                : noteContent.textContent,
 
-        date: typeof savedNote?.date === "string"
-            ? savedNote.date
-            : initialDate
+        date:
+            typeof savedNote?.date === "string"
+                ? savedNote.date
+                : noteDate?.textContent.trim() || ""
     };
+
+    // ========================================
+    // 4. СОХРАНЕНИЕ ДАННЫХ
+    // ========================================
 
     function saveNote() {
         try {
@@ -115,60 +107,56 @@ document.addEventListener("DOMContentLoaded", () => {
 
             alert(
                 "Не удалось сохранить конспект. " +
-                "Проверьте доступное место в браузере."
+                "Проверьте настройки и свободное место браузера."
             );
 
             return false;
         }
     }
 
-
-    // ==========================================
-    // 4. ОТОБРАЖЕНИЕ КОНСПЕКТА
-    // ==========================================
+    // ========================================
+    // 5. ОТОБРАЖЕНИЕ КОНСПЕКТА
+    // ========================================
 
     function renderNote() {
 
         noteName.textContent = noteData.title;
 
+        if (noteDate) {
+            noteDate.textContent = noteData.date;
+        }
+
         noteContent.textContent = noteData.content;
 
         noteContent.contentEditable = "false";
-
-        noteContent.spellcheck = true;
 
         document.title = noteData.title + " — MyNotes";
 
         updateThemeLabel();
     }
 
-    renderNote();
-
-
-    // ==========================================
-    // 5. КНОПКА «ВЫЙТИ»
-    // ==========================================
+    // ========================================
+    // 6. КНОПКА ВЫХОДА
+    // ========================================
 
     if (exitButton) {
 
         exitButton.addEventListener("click", () => {
-
             window.location.href = "index.html";
-
         });
 
-    } else {
-
-        console.warn(
-            "Кнопка выхода не найдена. Добавь id='exitNote' в note.html."
+        exitButton.setAttribute(
+            "aria-label",
+            "Вернуться на главный экран"
         );
+
+        exitButton.title = "Вернуться на главный экран";
 
     }
 
-
-    // ==========================================
-    // 6. СМЕНА НАЗВАНИЯ КОНСПЕКТА
-    // ==========================================
+    // ========================================
+    // 7. СМЕНА НАЗВАНИЯ
+    // ========================================
 
     renameButton.addEventListener("click", () => {
 
@@ -179,51 +167,48 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (newTitle === null) return;
 
-        const cleanedTitle = newTitle.trim();
+        const title = newTitle.trim();
 
-        if (!cleanedTitle) {
+        if (!title) {
             alert("Название не может быть пустым.");
             return;
         }
 
-        if (cleanedTitle.length > 80) {
+        if (title.length > 80) {
             alert("Максимальная длина названия — 80 символов.");
             return;
         }
 
         const oldTitle = noteData.title;
 
-        noteData.title = cleanedTitle;
+        noteData.title = title;
 
         if (saveNote()) {
 
             renderNote();
 
-            // Сообщаем другим скриптам об изменении
+            // Уведомляем другие скрипты
             window.dispatchEvent(
                 new CustomEvent("mynotes:note-updated", {
                     detail: {
-                        noteId: noteId,
-                        oldTitle: oldTitle,
-                        title: cleanedTitle
+                        noteId,
+                        oldTitle,
+                        title
                     }
                 })
             );
 
         } else {
-
             noteData.title = oldTitle;
-
         }
 
     });
 
+    // ========================================
+    // 8. СМЕНА ТЕМЫ
+    // ========================================
 
-    // ==========================================
-    // 7. ВЫБОР ШКОЛЬНОГО ПРЕДМЕТА
-    // ==========================================
-
-    const schoolSubjects = [
+    const subjects = [
         "Русский язык",
         "Литература",
         "Математика",
@@ -237,13 +222,14 @@ document.addEventListener("DOMContentLoaded", () => {
         "Химия",
         "Биология",
         "Английский язык",
-        "Другой язык",
-        "Физ-ра",
-        "ОБЖ",
+        "Иностранный язык",
+        "Физическая культура",
+        "Основы безопасности",
         "Технология",
         "Другое"
     ];
 
+    // Создаём выпадающий список
     const themeSelect = document.createElement("select");
 
     themeSelect.className = "note-theme-select";
@@ -253,54 +239,47 @@ document.addEventListener("DOMContentLoaded", () => {
         "Выберите предмет"
     );
 
-    schoolSubjects.forEach(subject => {
+    subjects.forEach(subject => {
 
         const option = document.createElement("option");
 
         option.value = subject;
-
         option.textContent = subject;
 
         themeSelect.appendChild(option);
 
     });
 
-    // Добавляем список после кнопки смены темы
+    themeSelect.hidden = true;
+
     themeButton.insertAdjacentElement(
         "afterend",
         themeSelect
     );
 
-    themeSelect.hidden = true;
-
-
-    // Создаём подпись с выбранной темой
+    // Подпись выбранного предмета
     const themeLabel = document.createElement("span");
 
     themeLabel.id = "noteThemeLabel";
-
     themeLabel.className = "note-theme-label";
 
-    themeButton.insertAdjacentElement(
-        "afterend",
-        themeLabel
-    );
+    const subtitle = document.querySelector(".note-subtitle");
 
-    function updateThemeLabel() {
-
-        themeLabel.textContent = noteData.theme
-            ? "Предмет: " + noteData.theme
-            : "";
-
+    if (subtitle) {
+        subtitle.appendChild(themeLabel);
     }
 
-    // Устанавливаем сохранённое значение
-    themeSelect.value = schoolSubjects.includes(noteData.theme)
+    function updateThemeLabel() {
+        themeLabel.textContent = noteData.theme
+            ? " • " + noteData.theme
+            : "";
+    }
+
+    themeSelect.value = subjects.includes(noteData.theme)
         ? noteData.theme
         : "Другое";
 
-
-    // Показываем или скрываем список
+    // Открытие и закрытие списка
     themeButton.addEventListener("click", () => {
 
         themeSelect.hidden = !themeSelect.hidden;
@@ -311,8 +290,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-
-    // Сохраняем выбранный предмет
+    // Сохранение предмета
     themeSelect.addEventListener("change", () => {
 
         let selectedTheme = themeSelect.value;
@@ -320,21 +298,17 @@ document.addEventListener("DOMContentLoaded", () => {
         if (selectedTheme === "Другое") {
 
             const customTheme = prompt(
-                "Введите название своей темы или предмета:"
+                "Введите название своей темы:"
             );
 
             if (customTheme === null || !customTheme.trim()) {
-
-                themeSelect.value =
-                    schoolSubjects.includes(noteData.theme)
-                        ? noteData.theme
-                        : "Другое";
-
+                themeSelect.value = subjects.includes(noteData.theme)
+                    ? noteData.theme
+                    : "Другое";
                 return;
             }
 
             selectedTheme = customTheme.trim();
-
         }
 
         if (selectedTheme.length > 60) {
@@ -361,36 +335,25 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    // ==========================================
-    // 8. РЕДАКТИРОВАНИЕ КОНСПЕКТА
-    // ==========================================
+     // ========================================
+    // 9. РЕДАКТИРОВАНИЕ КОНСПЕКТА
+    // ========================================
 
     let isEditing = false;
 
-    // Ищем текст кнопки, чтобы не удалять её иконку
-    let editButtonLabel = editButton.querySelector("span");
+    const editButtonText = editButton.querySelector("span");
 
     function setEditButtonText(text) {
 
-        if (editButtonLabel) {
-
-            editButtonLabel.textContent = text;
-
-        } else {
-
-            editButton.textContent = text;
-
+        if (editButtonText) {
+            editButtonText.textContent = text;
         }
 
     }
 
-
     editButton.addEventListener("click", () => {
 
-        // --------------------------------------
-        // ВКЛЮЧАЕМ РЕДАКТИРОВАНИЕ
-        // --------------------------------------
-
+        // Включаем редактирование
         if (!isEditing) {
 
             isEditing = true;
@@ -405,13 +368,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-        // --------------------------------------
-        // СОХРАНЯЕМ ИЗМЕНЕНИЯ
-        // --------------------------------------
-
+        // Сохраняем изменения
         else {
 
-            const previousContent = noteData.content;
+            const oldContent = noteData.content;
 
             noteData.content = noteContent.innerText;
 
@@ -425,11 +385,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 setEditButtonText("Изменить конспект");
 
-                alert("Конспект успешно сохранён!");
+                alert("Конспект сохранён!");
 
             } else {
 
-                noteData.content = previousContent;
+                noteData.content = oldContent;
 
             }
 
@@ -437,14 +397,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
+    // ========================================
+    // 10. ЗАПУСК
+    // ========================================
 
-    // ==========================================
-    // 9. ЗАВЕРШЕНИЕ ЗАГРУЗКИ
-    // ==========================================
+    renderNote();
 
     console.log(
-        "MyNotes: конспект загружен.",
+        "MyNotes: конспект успешно загружен.",
         noteId
     );
 
 });
+
+ 
