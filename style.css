@@ -688,370 +688,304 @@ button {
    АВТОРИЗАЦИЯ
 ===================================== */
 
+
 /* =====================================
-   ОСНОВНЫЕ НАСТРОЙКИ
+   ОБЛАСТЬ ПРОФИЛЯ
 ===================================== */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.profile-area {
+    position: relative;
+    display: inline-block;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #F5F7FA;
-    color: #252B35;
-}
 
-button,
-input {
+/* =====================================
+   ОБЩИЕ СТИЛИ ПЛАШЕК
+===================================== */
+
+.account-popup {
+    position: absolute;
+    top: calc(100% + 22px);
+    left: 0;
+
+    background: #FFFFFF;
+    color: #142B50;
+
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(35, 75, 130, 0.16);
+
+    z-index: 2000;
     font-family: inherit;
 }
 
+.account-popup[hidden] {
+    display: none !important;
+}
+
 
 /* =====================================
-   ГЛАВНАЯ СТРАНИЦА
+   ПЛАШКА ГОСТЯ
 ===================================== */
 
-.auth-page {
-    min-height: 100vh;
+.guest-popup {
+    width: 460px;
+    padding: 26px 30px;
+}
 
+.popup-heading {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-
-    padding: 30px 20px;
+    gap: 22px;
 }
 
+.popup-avatar {
+    width: 90px;
+    height: 90px;
 
-/* =====================================
-   КОНТЕЙНЕР
-===================================== */
-
-.auth-container {
-    width: 100%;
-    max-width: 430px;
-
-    background: #FFFFFF;
-
-    padding: 35px;
-
-    border: 1px solid #E8ECF1;
-    border-radius: 20px;
-
-    box-shadow: 0 12px 40px rgba(30, 50, 80, 0.07);
-}
-
-
-/* =====================================
-   ЛОГОТИП
-===================================== */
-
-.auth-brand {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.auth-logo {
-    width: 54px;
-    height: 54px;
-
-    margin: 0 auto 12px;
+    flex-shrink: 0;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    background: #EAF2FF;
-    color: #3478D4;
+    background: #DCEAFF;
+    color: #1976E8;
 
-    border-radius: 15px;
-    font-size: 23px;
+    border-radius: 50%;
+    font-size: 45px;
 }
 
-.auth-brand h1 {
+.popup-heading h3 {
+    margin: 0 0 7px;
     font-size: 25px;
-    font-weight: 700;
-    color: #252B35;
 }
 
-.auth-brand p {
-    margin-top: 7px;
-    font-size: 13px;
-    color: #8792A2;
+.popup-heading p {
+    margin: 0;
+    color: #65758F;
+    font-size: 17px;
 }
 
+.popup-divider {
+    height: 1px;
+    background: #E1E7F0;
+    margin: 22px 0;
+}
 
-/* =====================================
-   ПЕРЕКЛЮЧЕНИЕ ФОРМ
-===================================== */
-
-.auth-tabs {
+.popup-action {
     display: flex;
-    gap: 5px;
+    align-items: center;
+    gap: 20px;
 
-    padding: 5px;
-    margin-bottom: 28px;
+    width: 100%;
+    padding: 13px 10px;
 
-    background: #F2F4F7;
+    border: none;
+    background: transparent;
+
+    color: #142B50;
+    font-size: 21px;
+    text-align: left;
+
+    cursor: pointer;
     border-radius: 10px;
 }
 
-.auth-tab {
-    flex: 1;
-
-    padding: 11px;
-
-    border: none;
-    border-radius: 8px;
-
-    background: transparent;
-    color: #778293;
-
-    font-size: 14px;
-    font-weight: 600;
-
-    cursor: pointer;
-    transition: 0.2s;
+.popup-action span {
+    width: 40px;
+    font-size: 30px;
+    text-align: center;
 }
 
-.auth-tab.active {
-    background: #FFFFFF;
-    color: #3478D4;
-
-    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.06);
+.popup-action:hover {
+    background: #F0F5FF;
 }
 
 
 /* =====================================
-   ЗАГОЛОВКИ ФОРМ
+   ПЛАШКА ЗАРЕГИСТРИРОВАННОГО
 ===================================== */
 
-.auth-heading {
-    margin-bottom: 24px;
+.registered-popup {
+    width: 650px;
+    padding: 30px 35px;
 }
 
-.auth-heading h2 {
-    font-size: 21px;
-    color: #252B35;
-    margin-bottom: 8px;
-}
-
-.auth-heading p {
-    font-size: 13px;
-    line-height: 1.5;
-    color: #8792A2;
-}
-
-
-/* =====================================
-   ПОЛЯ ВВОДА
-===================================== */
-
-.auth-input-group {
-    margin-bottom: 18px;
-}
-
-.auth-input-group label {
-    display: block;
-
-    margin-bottom: 8px;
-
-    font-size: 13px;
-    font-weight: 600;
-    color: #424B59;
-}
-
-.auth-input-wrapper {
+.registered-header {
     display: flex;
     align-items: center;
-    gap: 11px;
-
-    height: 48px;
-    padding: 0 13px;
-
-    background: #FFFFFF;
-
-    border: 1px solid #DFE5ED;
-    border-radius: 9px;
-
-    transition: border-color 0.2s;
+    justify-content: space-between;
 }
 
-.auth-input-wrapper:focus-within {
-    border-color: #3478D4;
+.registered-header h2 {
+    margin: 0;
+    font-size: 32px;
+    color: #142B50;
 }
 
-.auth-input-wrapper > i {
-    color: #929DAB;
-    font-size: 15px;
-}
-
-.auth-input-wrapper input {
-    width: 100%;
-    height: 100%;
+.popup-close {
+    width: 58px;
+    height: 58px;
 
     border: none;
-    outline: none;
+    border-radius: 17px;
 
-    background: transparent;
+    background: #EDF2FA;
+    color: #142B50;
 
-    font-size: 14px;
-    color: #252B35;
-}
-
-.auth-input-wrapper input::placeholder {
-    color: #A8B0BB;
-}
-
-
-/* =====================================
-   ПОКАЗАТЬ / СКРЫТЬ ПАРОЛЬ
-===================================== */
-
-.password-toggle {
-    border: none;
-    background: transparent;
-
-    color: #929DAB;
-    font-size: 15px;
-
+    font-size: 40px;
     cursor: pointer;
-    padding: 5px;
 }
 
-.password-toggle:hover {
-    color: #3478D4;
+.registered-user {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    margin: 30px 0;
 }
 
+.registered-avatar {
+    width: 120px;
+    height: 120px;
 
-/* =====================================
-   ОСНОВНАЯ КНОПКА
-===================================== */
-
-.auth-submit {
-    width: 100%;
-    height: 48px;
-
-    margin-top: 8px;
+    flex-shrink: 0;
 
     display: flex;
     align-items: center;
     justify-content: center;
+
+    background: #DCEAFF;
+    color: #1976E8;
+
+    border-radius: 50%;
+    font-size: 65px;
+}
+
+.registered-name {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.registered-name span,
+.registered-detail > span {
+    color: #65758F;
+    font-size: 19px;
+}
+
+.registered-name strong {
+    color: #142B50;
+    font-size: 30px;
+}
+
+.registered-detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin: 25px 0;
+}
+
+.registered-status {
+    display: flex;
+    align-items: center;
     gap: 10px;
 
-    border: none;
-    border-radius: 9px;
+    padding: 12px 17px;
 
-    background: #3478D4;
-    color: #FFFFFF;
+    background: #D8F8E9;
+    color: #087C49;
 
-    font-size: 14px;
+    border: 1px solid #B9EFD5;
+    border-radius: 30px;
+
+    font-size: 16px;
     font-weight: 600;
-
-    cursor: pointer;
-    transition: background 0.2s;
 }
 
-.auth-submit:hover {
-    background: #2867BE;
+.registered-status span {
+    font-size: 20px;
 }
 
-.auth-submit:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-
-/* =====================================
-   СООБЩЕНИЯ
-===================================== */
-
-.auth-message {
-    margin-top: 14px;
-
-    font-size: 13px;
-    line-height: 1.5;
-
-    text-align: center;
-    color: #D04A4A;
-}
-
-.auth-message:empty {
-    display: none;
-}
-
-
-/* =====================================
-   ПЕРЕКЛЮЧЕНИЕ МЕЖДУ ФОРМАМИ
-===================================== */
-
-.auth-switch {
-    margin-top: 22px;
-
-    text-align: center;
-
-    font-size: 13px;
-    color: #8792A2;
-}
-
-.auth-switch button {
+.password-display {
     border: none;
     background: transparent;
 
-    color: #3478D4;
-    font-size: 13px;
+    color: #142B50;
+    font-size: 23px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+}
+
+.registered-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    width: 100%;
+    padding: 20px;
+
+    margin-top: 30px;
+
+    background: #FFE1E7;
+    color: #D71932;
+
+    border: 1px solid #F8C4CF;
+    border-radius: 18px;
+
+    font-size: 22px;
     font-weight: 600;
 
     cursor: pointer;
 }
 
-.auth-switch button:hover {
-    text-decoration: underline;
+.registered-logout:hover {
+    background: #FFD3DC;
 }
 
 
 /* =====================================
-   НИЖНЯЯ НАДПИСЬ
+   АДАПТАЦИЯ
 ===================================== */
 
-.auth-footer {
-    margin-top: 25px;
+@media (max-width: 700px) {
 
-    text-align: center;
+    .guest-popup {
+        width: min(460px, calc(100vw - 30px));
+    }
 
-    color: #9AA4B1;
-    font-size: 12px;
+    .registered-popup {
+        width: min(650px, calc(100vw - 30px));
+        padding: 22px;
+    }
+
+    .registered-header h2 {
+        font-size: 25px;
+    }
+
+    .registered-avatar {
+        width: 75px;
+        height: 75px;
+        font-size: 42px;
+    }
+
+    .registered-detail {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .registered-status {
+        font-size: 13px;
+    }
+
+    .registered-logout {
+        font-size: 16px;
+    }
 }
-
-
-/* =====================================
-   АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
-===================================== */
-
-@media (max-width: 480px) {
-
-    .auth-page {
-        padding: 20px 14px;
-    }
-
-    .auth-container {
-        padding: 25px 20px;
-        border-radius: 16px;
-    }
-
-    .auth-brand {
-        margin-bottom: 25px;
-    }
-
-    .auth-heading h2 {
-        font-size: 19px;
-    }
-
-}
-
 
  
 
