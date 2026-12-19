@@ -1,1 +1,302 @@
+/* =====================================
+   АВТОРИЗАЦИЯ
+===================================== */
 
+
+/* =====================================
+   ОБЛАСТЬ ПРОФИЛЯ
+===================================== */
+
+.profile-area {
+    position: relative;
+    display: inline-block;
+}
+
+
+/* =====================================
+   ОБЩИЕ СТИЛИ ПЛАШЕК
+===================================== */
+
+.account-popup {
+    position: absolute;
+    top: calc(100% + 22px);
+    left: 0;
+
+    background: #FFFFFF;
+    color: #142B50;
+
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(35, 75, 130, 0.16);
+
+    z-index: 2000;
+    font-family: inherit;
+}
+
+.account-popup[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================
+   ПЛАШКА ГОСТЯ
+===================================== */
+
+.guest-popup {
+    width: 460px;
+    padding: 26px 30px;
+}
+
+.popup-heading {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.popup-avatar {
+    width: 90px;
+    height: 90px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #DCEAFF;
+    color: #1976E8;
+
+    border-radius: 50%;
+    font-size: 45px;
+}
+
+.popup-heading h3 {
+    margin: 0 0 7px;
+    font-size: 25px;
+}
+
+.popup-heading p {
+    margin: 0;
+    color: #65758F;
+    font-size: 17px;
+}
+
+.popup-divider {
+    height: 1px;
+    background: #E1E7F0;
+    margin: 22px 0;
+}
+
+.popup-action {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    width: 100%;
+    padding: 13px 10px;
+
+    border: none;
+    background: transparent;
+
+    color: #142B50;
+    font-size: 21px;
+    text-align: left;
+
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.popup-action span {
+    width: 40px;
+    font-size: 30px;
+    text-align: center;
+}
+
+.popup-action:hover {
+    background: #F0F5FF;
+}
+
+
+/* =====================================
+   ПЛАШКА ЗАРЕГИСТРИРОВАННОГО
+===================================== */
+
+.registered-popup {
+    width: 650px;
+    padding: 30px 35px;
+}
+
+.registered-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.registered-header h2 {
+    margin: 0;
+    font-size: 32px;
+    color: #142B50;
+}
+
+.popup-close {
+    width: 58px;
+    height: 58px;
+
+    border: none;
+    border-radius: 17px;
+
+    background: #EDF2FA;
+    color: #142B50;
+
+    font-size: 40px;
+    cursor: pointer;
+}
+
+.registered-user {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    margin: 30px 0;
+}
+
+.registered-avatar {
+    width: 120px;
+    height: 120px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #DCEAFF;
+    color: #1976E8;
+
+    border-radius: 50%;
+    font-size: 65px;
+}
+
+.registered-name {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.registered-name span,
+.registered-detail > span {
+    color: #65758F;
+    font-size: 19px;
+}
+
+.registered-name strong {
+    color: #142B50;
+    font-size: 30px;
+}
+
+.registered-detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin: 25px 0;
+}
+
+.registered-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 17px;
+
+    background: #D8F8E9;
+    color: #087C49;
+
+    border: 1px solid #B9EFD5;
+    border-radius: 30px;
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.registered-status span {
+    font-size: 20px;
+}
+
+.password-display {
+    border: none;
+    background: transparent;
+
+    color: #142B50;
+    font-size: 23px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+}
+
+.registered-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    width: 100%;
+    padding: 20px;
+
+    margin-top: 30px;
+
+    background: #FFE1E7;
+    color: #D71932;
+
+    border: 1px solid #F8C4CF;
+    border-radius: 18px;
+
+    font-size: 22px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.registered-logout:hover {
+    background: #FFD3DC;
+}
+
+
+/* =====================================
+   АДАПТАЦИЯ
+===================================== */
+
+@media (max-width: 700px) {
+
+    .guest-popup {
+        width: min(460px, calc(100vw - 30px));
+    }
+
+    .registered-popup {
+        width: min(650px, calc(100vw - 30px));
+        padding: 22px;
+    }
+
+    .registered-header h2 {
+        font-size: 25px;
+    }
+
+    .registered-avatar {
+        width: 75px;
+        height: 75px;
+        font-size: 42px;
+    }
+
+    .registered-detail {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .registered-status {
+        font-size: 13px;
+    }
+
+    .registered-logout {
+        font-size: 16px;
+    }
+}
