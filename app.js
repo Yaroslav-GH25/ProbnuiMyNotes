@@ -463,36 +463,191 @@ document.querySelectorAll(".note-card").forEach(card => {
     // ==========================================
 
   
-    username.style.cursor = "pointer";
-    username.title = "Изменить имя";
+   
+    // ==========================================
+    // 9. АККАУНТ ПОЛЬЗОВАТЕЛЯ
+    // ==========================================
 
-    username.addEventListener("click", () => {
+    const accountMenu = document.getElementById("accountMenu");
+    const closeAccount = document.getElementById("closeAccount");
+    const registeredAccount = document.getElementById("registeredAccount");
+    const guestAccount = document.getElementById("guestAccount");
+    const accountUsername = document.getElementById("accountUsername");
+    const loginButton = document.getElementById("loginButton");
+    const logoutButton = document.getElementById("logoutButton");
+    const accountPassword = document.querySelector(".account-password");
 
-        const newUsername = prompt(
-            "Введите новое имя пользователя:",
-            username.textContent
-        );
+    let isUserRegistered = false;
 
-        if (newUsername === null) {
-            return;
+    // Проверяем авторизацию через сервер
+    async function checkAccount() {
+        try {
+            const response = await fetch("/api/auth/me", {
+                method: "GET",
+                credentials: "include"
+            });
+
+            if (!response.ok) {
+                isUserRegistered = false;
+                showAccountStatus();
+                return;
+            }
+
+            const data = await response.json();
+
+            // Сервер должен вернуть объект user
+            const user = data.user || data;
+
+            if (user && user.username) {
+                isUserRegistered = true;
+
+                username.textContent = user.username;
+                accountUsername.textContent = user.username;
+
+                document.title = user.username + " — Мои конспекты";
+            } else {
+                isUserRegistered = false;
+            }
+
+            showAccountStatus();
+
+        } catch (error) {
+            console.error("Ошибка проверки аккаунта:", error);
+            isUserRegistered = false;
+            showAccountStatus();
         }
+    }
 
-        const cleanUsername = newUsername.trim();
+    // Показываем нужный вариант аккаунта
+    function showAccountStatus() {
+        if (!registeredAccount || !guestAccount) return;
 
-        if (!cleanUsername) {
-            alert("Имя не может быть пустым.");
-            return;
+        registeredAccount.hidden = !isUserRegistered;
+        guestAccount.hidden = isUserRegistered;
+    }
+
+    // Открытие плашки при нажатии на имя
+    if (username && accountMenu) {
+        username.style.cursor = "pointer";
+        username.title = "Мой аккаунт";
+
+        username.addEventListener("click", (event) => {
+            event.stopPropagation();
+
+            showAccountStatus();
+            accountMenu.hidden = !accountMenu.hidden;
+        });
+    }
+
+    // Закрытие по кнопке X
+    if (closeAccount && accountMenu) {
+        closeAccount.addEventListener("click", () => {
+            accountMenu.hidden = true;
+        });
+    }
+
+    // Закрытие при нажатии за пределами плашки
+    document.addEventListener("click", (event) => {
+        if (
+            accountMenu &&
+            !accountMenu.hidden &&
+            !accountMenu.contains(event.target) &&
+            !username.contains(event.target)
+        ) {
+            accountMenu.hidden = true;
         }
-
-        if (cleanUsername.length > 30) {
-            alert("Имя не должно превышать 30 символов.");
-            return;
-        }
-
-        username.textContent = cleanUsername;
-
-        document.title = cleanUsername + " — Мои конспекты";
     });
+
+    // Закрытие клавишей Escape
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && accountMenu) {
+            accountMenu.hidden = true;
+        }
+    });
+
+    // Гость: переход на страницу входа
+    if (loginButton) {
+        loginButton.addEventListener("click", () => {
+            window.location.href = "login.html";
+        });
+    }
+
+    // Зарегистрированный пользователь: смена пароля
+    if (accountPassword) {
+        accountPassword.style.cursor = "pointer";
+        accountPassword.title = "Нажмите, чтобы сменить пароль";
+
+        accountPassword.addEventListener("click", async () => {
+            const newPassword = prompt("Введите новый пароль:");
+
+            if (newPassword === null) return;
+
+            if (newPassword.length < 8) {
+                alert("Пароль должен содержать не менее 8 символов.");
+                return;
+            }
+
+            const confirmPassword = prompt("Повторите новый пароль:");
+
+            if (confirmPassword === null) return;
+
+            if (newPassword !== confirmPassword) {
+                alert("Пароли не совпадают.");
+                return;
+            }
+
+            try {
+                const response = await fetch("/api/auth/change-password", {
+                    method: "POST",
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        newPassword: newPassword
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || "Не удалось изменить пароль.");
+                }
+
+                alert("Пароль успешно изменён.");
+
+            } catch (error) {
+                console.error("Ошибка смены пароля:", error);
+                alert(error.message || "Ошибка соединения с сервером.");
+            }
+        });
+    }
+
+    // Выход из аккаунта
+    if (logoutButton) {
+        logoutButton.addEventListener("click", async () => {
+            try {
+                const response = await fetch("/api/auth/logout", {
+                    method: "POST",
+                    credentials: "include"
+                });
+
+                if (!response.ok) {
+                    throw new Error("Не удалось выйти из аккаунта.");
+                }
+
+                window.location.href = "login.html";
+
+            } catch (error) {
+                console.error("Ошибка выхода:", error);
+                alert("Не удалось выйти. Проверь подключение к серверу.");
+            }
+        });
+    }
+
+    // Проверяем аккаунт при загрузке главного экрана
+    checkAccount();
+
 
 
  
