@@ -21,70 +21,98 @@
             </div>
 
            
-<!-- Выпадающая плашка аккаунта -->
-<div class="account-menu" id="accountMenu" hidden>
+<!-- Область профиля и аккаунта -->
+<div class="profile-area">
 
-    <div class="account-menu-header">
-        <h3>Мой аккаунт</h3>
+    <!-- Здесь остаётся твой существующий блок профиля -->
 
-        <button class="account-close" id="closeAccount" type="button">
-            &times;
+    <!-- ПЛАШКА 1: НЕЗАРЕГИСТРИРОВАННЫЙ ПОЛЬЗОВАТЕЛЬ -->
+    <div class="account-popup guest-popup" id="guestAccount" hidden>
+
+        <div class="popup-heading">
+            <div class="popup-avatar">♟</div>
+
+            <div>
+                <h3>Мой аккаунт</h3>
+                <p>Управление аккаунтом</p>
+            </div>
+        </div>
+
+        <div class="popup-divider"></div>
+
+        <button class="popup-action" id="loginButton" type="button">
+            <span>⇥</span>
+            Войти
         </button>
+
+        <button class="popup-action" id="registerButton" type="button">
+            <span>♙</span>
+            Зарегистрироваться
+        </button>
+
     </div>
 
-    <div class="account-menu-content">
 
-        <!-- Имя пользователя -->
-        <div class="account-info">
-            <div class="account-avatar">
-                <i class="fa-regular fa-user"></i>
+    <!-- ПЛАШКА 2: ЗАРЕГИСТРИРОВАННЫЙ ПОЛЬЗОВАТЕЛЬ -->
+    <div class="account-popup registered-popup"
+         id="registeredAccount"
+         hidden>
+
+        <div class="registered-header">
+            <h2>Мой аккаунт</h2>
+
+            <button class="popup-close"
+                    id="closeAccount"
+                    type="button">
+                &times;
+            </button>
+        </div>
+
+        <div class="registered-user">
+
+            <div class="registered-avatar">
+                <span>♙</span>
             </div>
 
-            <div class="account-name">
+            <div class="registered-name">
                 <span>Имя пользователя</span>
                 <strong id="accountUsername">Ярослав</strong>
             </div>
+
         </div>
 
-        
-        <!-- Вариант 1: пользователь не зарегистрирован -->
-        <div id="guestAccount" hidden>
+        <div class="popup-divider"></div>
 
-            <div class="account-detail">
-                <span>Статус аккаунта</span>
-                <strong>Гость</strong>
+        <div class="registered-detail">
+            <span>Статус аккаунта</span>
+
+            <div class="registered-status">
+                <span>✓</span>
+                Зарегистрированный пользователь
             </div>
-
-            <button class="account-login" id="loginButton" type="button">
-                <i class="fa-regular fa-user"></i>
-                Войти / Зарегистрироваться
-            </button>
-
         </div>
+
+        <div class="registered-detail password-detail">
+            <span>Пароль</span>
+
+            <button class="password-display"
+                    id="changePasswordButton"
+                    type="button">
+                🔒 &nbsp; ••••••••
+            </button>
+        </div>
+
+        <button class="registered-logout"
+                id="logoutButton"
+                type="button">
+            <span>⇥</span>
+            Выйти из аккаунта
+        </button>
 
     </div>
+
 </div>
-<!-- Конец плашки аккаунта -->
 
-<!-- Вариант 2: пользователь зарегистрирован -->
-        <div id="registeredAccount" hidden>
-
-            <div class="account-detail">
-                <span>Статус аккаунта</span>
-                <strong>Зарегистрированный пользователь</strong>
-            </div>
-
-            <div class="account-detail">
-                <span>Пароль</span>
-                <strong class="account-password">••••••••••</strong>
-            </div>
-
-            <button class="account-logout" id="logoutButton" type="button">
-                <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                Выйти из аккаунта
-            </button>
-
-        </div>
 
 
 
