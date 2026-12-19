@@ -1,39 +1,6 @@
 ﻿
 document.addEventListener("DOMContentLoaded", () => {
 // ======================================
-// АВТОРИЗАЦИЯ ЧЕРЕЗ ПРОФИЛЬ
-// ======================================
-
-const profileButton = document.getElementById("profileButton");
-
-if (profileButton) {
-
-    function openAuthorization() {
-
-        const answer = confirm(
-            "Хотите авторизоваться в MyNotes?"
-        );
-
-        if (answer) {
-            window.location.href = "login.html";
-        }
-
-    }
-
-    // Нажатие мышью или пальцем
-    profileButton.addEventListener("click", openAuthorization);
-
-    // Поддержка клавиатуры
-    profileButton.addEventListener("keydown", (event) => {
-
-        if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            openAuthorization();
-        }
-
-    });
-
-}
 
 
  
