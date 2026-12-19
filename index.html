@@ -20,6 +20,80 @@
                 <span class="username">Не авторизованный пользователь</span>
             </div>
 
+           
+<!-- Выпадающая плашка аккаунта -->
+<div class="account-menu" id="accountMenu" hidden>
+
+    <div class="account-menu-header">
+        <h3>Мой аккаунт</h3>
+
+        <button class="account-close" id="closeAccount" type="button">
+            &times;
+        </button>
+    </div>
+
+    <div class="account-menu-content">
+
+        <!-- Имя пользователя -->
+        <div class="account-info">
+            <div class="account-avatar">
+                <i class="fa-regular fa-user"></i>
+            </div>
+
+            <div class="account-name">
+                <span>Имя пользователя</span>
+                <strong id="accountUsername">Ярослав</strong>
+            </div>
+        </div>
+
+        
+        <!-- Вариант 1: пользователь не зарегистрирован -->
+        <div id="guestAccount" hidden>
+
+            <div class="account-detail">
+                <span>Статус аккаунта</span>
+                <strong>Гость</strong>
+            </div>
+
+            <button class="account-login" id="loginButton" type="button">
+                <i class="fa-regular fa-user"></i>
+                Войти / Зарегистрироваться
+            </button>
+
+        </div>
+
+    </div>
+</div>
+<!-- Конец плашки аккаунта -->
+
+<!-- Вариант 2: пользователь зарегистрирован -->
+        <div id="registeredAccount" hidden>
+
+            <div class="account-detail">
+                <span>Статус аккаунта</span>
+                <strong>Зарегистрированный пользователь</strong>
+            </div>
+
+            <div class="account-detail">
+                <span>Пароль</span>
+                <strong class="account-password">••••••••••</strong>
+            </div>
+
+            <button class="account-logout" id="logoutButton" type="button">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                Выйти из аккаунта
+            </button>
+
+        </div>
+
+
+
+
+
+
+
+            
+
             <div class="status">
                 <span class="status-lightning">ϟ</span>
                 <span>Активный</span>
