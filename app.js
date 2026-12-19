@@ -495,27 +495,40 @@ document.querySelectorAll(".note-card").forEach(card => {
     // 9. ИЗМЕНЕНИЕ ИМЕНИ
     // ==========================================
 
-      // ======================================
-// АВТОРИЗАЦИЯ ЧЕРЕЗ ПРОФИЛЬ
-// ======================================
+  
+    username.style.cursor = "pointer";
+    username.title = "Изменить имя";
 
-const profileButton = document.getElementById("profileButton");
+    username.addEventListener("click", () => {
 
-if (profileButton) {
-
-    profileButton.addEventListener("click", () => {
-
-        const answer = confirm(
-            "Хотите авторизоваться в MyNotes?"
+        const newUsername = prompt(
+            "Введите новое имя пользователя:",
+            username.textContent
         );
 
-        if (answer) {
-            window.location.href = "login.html";
+        if (newUsername === null) {
+            return;
         }
 
+        const cleanUsername = newUsername.trim();
+
+        if (!cleanUsername) {
+            alert("Имя не может быть пустым.");
+            return;
+        }
+
+        if (cleanUsername.length > 30) {
+            alert("Имя не должно превышать 30 символов.");
+            return;
+        }
+
+        username.textContent = cleanUsername;
+
+        document.title = cleanUsername + " — Мои конспекты";
     });
 
-}
+
+ 
 
 
 
