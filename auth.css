@@ -1,6 +1,6 @@
-﻿
+
 /* =====================================
-   1. ОСНОВНЫЕ НАСТРОЙКИ
+   ОСНОВНЫЕ НАСТРОЙКИ
 ===================================== */
 
 * {
@@ -10,644 +10,355 @@
 }
 
 body {
-    min-height: 100vh;
-    font-family: Arial, Helvetica, sans-serif;
-    color: #071b59;
+    font-family: Arial, sans-serif;
+    background: #F5F7FA;
+    color: #252B35;
+}
 
-    background:
-        radial-gradient(
-            ellipse at 20% 5%,
-            #ffffff 0%,
-            transparent 35%
-        ),
-        linear-gradient(
-            135deg,
-            #edf4ff,
-            #dceaff 55%,
-            #c9e0ff
-        );
-
-    overflow-x: hidden;
+button,
+input {
+    font-family: inherit;
 }
 
 
 /* =====================================
-   2. ФОНОВЫЕ ВОЛНЫ
+   ГЛАВНАЯ СТРАНИЦА
 ===================================== */
 
-body::before,
-body::after {
-    content: "";
-    position: fixed;
-    pointer-events: none;
-    z-index: -1;
-    border-radius: 50%;
-}
-
-body::before {
-    width: 1100px;
-    height: 420px;
-    top: -250px;
-    left: -150px;
-
-    border: 65px solid rgba(112, 172, 255, 0.13);
-
-    transform: rotate(-15deg);
-}
-
-body::after {
-    width: 1000px;
-    height: 400px;
-    bottom: -270px;
-    left: 150px;
-
-    border: 65px solid rgba(112, 172, 255, 0.15);
-
-    transform: rotate(12deg);
-}
-
-
-/* =====================================
-   3. ОБЩАЯ СТРАНИЦА
-===================================== */
-
-.page {
-    width: 100%;
+.auth-page {
     min-height: 100vh;
-
-    padding: 25px 4% 20px;
 
     display: flex;
     flex-direction: column;
-}
-
-
-/* =====================================
-   4. ВЕРХНЯЯ ПАНЕЛЬ
-===================================== */
-
-.top-bar {
-    width: 100%;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-
-/* Логотип */
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-
-    color: #071b70;
-    text-decoration: none;
-
-    font-size: 27px;
-    font-weight: 700;
-}
-
-.brand-icon {
-    width: 57px;
-    height: 57px;
-
-    display: flex;
     align-items: center;
     justify-content: center;
 
-    background: linear-gradient(
-        145deg,
-        #1689ff,
-        #0065dc
-    );
-
-    border-radius: 18px;
-
-    box-shadow: 0 5px 15px rgba(0, 100, 220, 0.2);
-}
-
-.brand-icon svg {
-    width: 35px;
-    height: 35px;
-
-    fill: none;
-    stroke: white;
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-
-/* Подпись справа */
-
-.top-caption {
-    font-size: 17px;
-    color: #6480ad;
-    font-weight: 500;
+    padding: 30px 20px;
 }
 
 
 /* =====================================
-   5. ЦЕНТРАЛЬНАЯ ОБЛАСТЬ
+   КОНТЕЙНЕР
 ===================================== */
 
-.auth-main {
-    flex: 1;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 35px 15px;
-}
-
-
-/* =====================================
-   6. КАРТОЧКА АВТОРИЗАЦИИ
-===================================== */
-
-.auth-card {
+.auth-container {
     width: 100%;
-    max-width: 530px;
+    max-width: 430px;
 
-    padding: 38px 45px;
+    background: #FFFFFF;
 
-    background: rgba(255, 255, 255, 0.84);
+    padding: 35px;
 
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    border-radius: 30px;
+    border: 1px solid #E8ECF1;
+    border-radius: 20px;
 
-    box-shadow:
-        0 12px 40px rgba(75, 125, 190, 0.12),
-        0 2px 8px rgba(75, 125, 190, 0.04);
+    box-shadow: 0 12px 40px rgba(30, 50, 80, 0.07);
 }
 
 
 /* =====================================
-   7. ЗАГОЛОВОК
+   ЛОГОТИП
 ===================================== */
 
-.auth-heading {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.auth-brand {
     text-align: center;
+    margin-bottom: 30px;
 }
 
-.auth-icon {
-    width: 76px;
-    height: 76px;
+.auth-logo {
+    width: 54px;
+    height: 54px;
+
+    margin: 0 auto 12px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    margin-bottom: 20px;
+    background: #EAF2FF;
+    color: #3478D4;
 
-    border-radius: 23px;
-    background: #e0edff;
+    border-radius: 15px;
+    font-size: 23px;
 }
 
-.auth-icon svg {
-    width: 39px;
-    height: 39px;
-
-    fill: none;
-    stroke: #0876ed;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.auth-heading h1 {
-    font-size: 31px;
+.auth-brand h1 {
+    font-size: 25px;
     font-weight: 700;
-    color: #071b70;
-
-    margin-bottom: 12px;
+    color: #252B35;
 }
 
-.auth-heading p {
-    max-width: 370px;
-
-    font-size: 16px;
-    line-height: 1.6;
-
-    color: #7185a9;
+.auth-brand p {
+    margin-top: 7px;
+    font-size: 13px;
+    color: #8792A2;
 }
 
 
 /* =====================================
-   8. ПЕРЕКЛЮЧЕНИЕ ВХОДА И РЕГИСТРАЦИИ
+   ПЕРЕКЛЮЧЕНИЕ ФОРМ
 ===================================== */
 
 .auth-tabs {
-    width: 100%;
-
     display: flex;
-    gap: 7px;
+    gap: 5px;
 
-    margin-top: 30px;
-    padding: 6px;
+    padding: 5px;
+    margin-bottom: 28px;
 
-    background: #edf4ff;
-    border-radius: 18px;
+    background: #F2F4F7;
+    border-radius: 10px;
 }
 
 .auth-tab {
     flex: 1;
 
-    min-height: 48px;
+    padding: 11px;
 
     border: none;
-    border-radius: 13px;
+    border-radius: 8px;
 
     background: transparent;
+    color: #778293;
 
-    color: #7185a9;
-
-    font-family: inherit;
-    font-size: 17px;
+    font-size: 14px;
     font-weight: 600;
 
     cursor: pointer;
     transition: 0.2s;
 }
 
-.auth-tab:hover {
-    color: #0876ed;
-}
-
 .auth-tab.active {
-    background: white;
-    color: #0868e5;
+    background: #FFFFFF;
+    color: #3478D4;
 
-    box-shadow: 0 3px 10px rgba(75, 125, 190, 0.1);
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.06);
 }
 
 
 /* =====================================
-   9. ФОРМЫ
+   ЗАГОЛОВКИ ФОРМ
 ===================================== */
 
-.auth-form {
-    margin-top: 28px;
-
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+.auth-heading {
+    margin-bottom: 24px;
 }
 
-/* Скрытая форма */
-
-.hidden {
-    display: none;
+.auth-heading h2 {
+    font-size: 21px;
+    color: #252B35;
+    margin-bottom: 8px;
 }
 
-
-/* Заголовок формы */
-
-.form-heading {
-    margin-bottom: 2px;
-}
-
-.form-heading h2 {
-    font-size: 23px;
-    color: #10245c;
-    margin-bottom: 7px;
-}
-
-.form-heading p {
-    font-size: 15px;
-    color: #8290aa;
+.auth-heading p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #8792A2;
 }
 
 
 /* =====================================
-   10. ПОЛЯ ВВОДА
+   ПОЛЯ ВВОДА
 ===================================== */
 
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
+.auth-input-group {
+    margin-bottom: 18px;
 }
 
-.form-group label {
-    font-size: 15px;
+.auth-input-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 13px;
     font-weight: 600;
-    color: #253e70;
+    color: #424B59;
 }
 
-
-/* Обёртка поля */
-
-.input-wrapper {
-    width: 100%;
-    height: 61px;
-
+.auth-input-wrapper {
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 11px;
 
-    padding: 0 17px;
+    height: 48px;
+    padding: 0 13px;
 
-    background: #f7faff;
+    background: #FFFFFF;
 
-    border: 1.5px solid #dce7f8;
-    border-radius: 15px;
+    border: 1px solid #DFE5ED;
+    border-radius: 9px;
 
-    transition: 0.2s;
+    transition: border-color 0.2s;
 }
 
-.input-wrapper:focus-within {
-    background: white;
-    border-color: #78b4ff;
-
-    box-shadow: 0 0 0 4px rgba(30, 130, 255, 0.08);
+.auth-input-wrapper:focus-within {
+    border-color: #3478D4;
 }
 
-
-/* Иконки полей */
-
-.input-wrapper svg {
-    width: 23px;
-    height: 23px;
-
-    flex-shrink: 0;
-
-    fill: none;
-    stroke: #7792bb;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+.auth-input-wrapper > i {
+    color: #929DAB;
+    font-size: 15px;
 }
 
-
-/* Само поле */
-
-.input-wrapper input {
+.auth-input-wrapper input {
     width: 100%;
     height: 100%;
 
     border: none;
     outline: none;
+
     background: transparent;
 
-    font-family: inherit;
-    font-size: 16px;
-    color: #10245c;
-}
-
-.input-wrapper input::placeholder {
-    color: #a0aec4;
-}
-
-
-/* =====================================
-   11. СООБЩЕНИЯ ОБ ОШИБКАХ
-===================================== */
-
-.form-message {
-    display: none;
-
-    padding: 12px 15px;
-
-    border-radius: 12px;
-
-    background: #fff0f0;
-    color: #c33b3b;
-
     font-size: 14px;
-    line-height: 1.5;
+    color: #252B35;
+}
+
+.auth-input-wrapper input::placeholder {
+    color: #A8B0BB;
 }
 
 
 /* =====================================
-   12. КНОПКА ОТПРАВКИ
+   ПОКАЗАТЬ / СКРЫТЬ ПАРОЛЬ
 ===================================== */
 
-.submit-button {
+.password-toggle {
+    border: none;
+    background: transparent;
+
+    color: #929DAB;
+    font-size: 15px;
+
+    cursor: pointer;
+    padding: 5px;
+}
+
+.password-toggle:hover {
+    color: #3478D4;
+}
+
+
+/* =====================================
+   ОСНОВНАЯ КНОПКА
+===================================== */
+
+.auth-submit {
     width: 100%;
-    min-height: 64px;
+    height: 48px;
+
+    margin-top: 8px;
 
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 15px;
-
-    margin-top: 5px;
+    gap: 10px;
 
     border: none;
-    border-radius: 17px;
+    border-radius: 9px;
 
-    background: linear-gradient(
-        145deg,
-        #1689ff,
-        #0868e5
-    );
+    background: #3478D4;
+    color: #FFFFFF;
 
-    color: white;
-
-    font-family: inherit;
-    font-size: 18px;
-    font-weight: 700;
-
-    box-shadow: 0 6px 16px rgba(0, 105, 230, 0.18);
+    font-size: 14px;
+    font-weight: 600;
 
     cursor: pointer;
-    transition: 0.2s;
+    transition: background 0.2s;
 }
 
-.submit-button:hover {
-    background: linear-gradient(
-        145deg,
-        #0876ed,
-        #005bd0
-    );
-
-    transform: translateY(-2px);
-
-    box-shadow: 0 9px 20px rgba(0, 105, 230, 0.25);
+.auth-submit:hover {
+    background: #2867BE;
 }
 
-.submit-button:active {
-    transform: translateY(0);
-}
-
-.submit-button svg {
-    width: 23px;
-    height: 23px;
-
-    fill: none;
-    stroke: white;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+.auth-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 
 /* =====================================
-   13. ССЫЛКИ ПОД ФОРМОЙ
+   СООБЩЕНИЯ
 ===================================== */
 
-.form-footer {
+.auth-message {
+    margin-top: 14px;
+
+    font-size: 13px;
+    line-height: 1.5;
+
     text-align: center;
-
-    font-size: 14px;
-    color: #8290aa;
-
-    line-height: 1.7;
+    color: #D04A4A;
 }
 
-.text-button {
+.auth-message:empty {
+    display: none;
+}
+
+
+/* =====================================
+   ПЕРЕКЛЮЧЕНИЕ МЕЖДУ ФОРМАМИ
+===================================== */
+
+.auth-switch {
+    margin-top: 22px;
+
+    text-align: center;
+
+    font-size: 13px;
+    color: #8792A2;
+}
+
+.auth-switch button {
     border: none;
     background: transparent;
 
-    color: #0876ed;
-
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
+    color: #3478D4;
+    font-size: 13px;
+    font-weight: 600;
 
     cursor: pointer;
 }
 
-.text-button:hover {
+.auth-switch button:hover {
     text-decoration: underline;
 }
 
 
 /* =====================================
-   14. НИЖНЯЯ ПОДПИСЬ
+   НИЖНЯЯ НАДПИСЬ
 ===================================== */
 
-.page-footer {
-    padding: 10px 0 5px;
+.auth-footer {
+    margin-top: 25px;
 
     text-align: center;
 
-    color: #8299bc;
-    font-size: 14px;
+    color: #9AA4B1;
+    font-size: 12px;
 }
 
 
 /* =====================================
-   15. АДАПТАЦИЯ ДЛЯ ПЛАНШЕТОВ
+   АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
 ===================================== */
 
-@media (max-width: 900px) {
+@media (max-width: 480px) {
 
-    .page {
-        padding: 20px 3%;
+    .auth-page {
+        padding: 20px 14px;
     }
 
-    .auth-card {
-        max-width: 500px;
-        padding: 35px;
+    .auth-container {
+        padding: 25px 20px;
+        border-radius: 16px;
     }
 
-    .auth-heading h1 {
-        font-size: 28px;
+    .auth-brand {
+        margin-bottom: 25px;
     }
 
-}
-
-
-/* =====================================
-   16. АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
-===================================== */
-
-@media (max-width: 600px) {
-
-    .page {
-        padding: 15px;
+    .auth-heading h2 {
+        font-size: 19px;
     }
 
-    .brand {
-        font-size: 22px;
-        gap: 10px;
-    }
-
-    .brand-icon {
-        width: 45px;
-        height: 45px;
-        border-radius: 14px;
-    }
-
-    .brand-icon svg {
-        width: 29px;
-        height: 29px;
-    }
-
-    .top-caption {
-        display: none;
-    }
-
-    .auth-main {
-        padding: 25px 0;
-    }
-
-    .auth-card {
-        padding: 28px 20px;
-        border-radius: 23px;
-    }
-
-    .auth-icon {
-        width: 63px;
-        height: 63px;
-        border-radius: 19px;
-    }
-
-    .auth-icon svg {
-        width: 33px;
-        height: 33px;
-    }
-
-    .auth-heading h1 {
-        font-size: 25px;
-    }
-
-    .auth-heading p {
-        font-size: 14px;
-    }
-
-    .auth-tabs {
-        margin-top: 23px;
-    }
-
-    .auth-tab {
-        min-height: 44px;
-        font-size: 15px;
-    }
-
-    .auth-form {
-        margin-top: 23px;
-        gap: 17px;
-    }
-
-    .form-heading h2 {
-        font-size: 20px;
-    }
-
-    .input-wrapper {
-        height: 55px;
-        border-radius: 13px;
-    }
-
-    .input-wrapper input {
-        font-size: 15px;
-    }
-
-    .submit-button {
-        min-height: 57px;
-        font-size: 16px;
-        border-radius: 14px;
-    }
-
-    .page-footer {
-        font-size: 12px;
-    }
 }
