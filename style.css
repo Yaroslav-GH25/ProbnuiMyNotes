@@ -679,4 +679,14 @@ button {
         height: 85px;
     }
 
+   /* Профиль можно нажимать */
+.profile {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.profile:hover {
+    opacity: 0.8;
+}
+
 }
