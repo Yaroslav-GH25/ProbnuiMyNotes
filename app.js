@@ -576,8 +576,9 @@ document.querySelectorAll(".note-card").forEach(card => {
 ========================================= */
 
 (() => {
-    const profile = document.querySelector(".username");
-
+    const profile = document.querySelector(".profile");
+    const username = document.querySelector(".username");
+ 
     const guestAccount = document.getElementById("guestAccount");
     const registeredAccount = document.getElementById("registeredAccount");
 
@@ -636,8 +637,8 @@ document.querySelectorAll(".note-card").forEach(card => {
     }
 
     // Открываем плашку нажатием на профиль
-    if (profile) {
-        profile.addEventListener("click", async (event) => {
+    if (username) {
+        username.addEventListener("click", async (event) => {
             event.stopPropagation();
 
             const isOpen =
@@ -664,7 +665,7 @@ document.querySelectorAll(".note-card").forEach(card => {
 
     // Закрытие при нажатии за пределами плашек
     document.addEventListener("click", (event) => {
-        const clickedProfile = profile && profile.contains(event.target);
+        const clickedProfile = username && username.contains(event.target);
         const clickedGuest = guestAccount && guestAccount.contains(event.target);
         const clickedRegistered =
             registeredAccount && registeredAccount.contains(event.target);
