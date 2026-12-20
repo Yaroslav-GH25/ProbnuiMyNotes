@@ -1004,13 +1004,17 @@ button {
         font-size: 16px;
     }
 
-  .account-popup {
+ .account-popup {
     position: absolute;
-    top: calc(100% + 35px);
-    left: -100px;
-    transform: scale(0.5);
-    transform-origin: top left;
-  }
+    top: calc(100% + 15px);
+    left: -190px;
+
+    width: min(280px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+
+    box-sizing: border-box;
+    transform: none;
+}
  
 
 
