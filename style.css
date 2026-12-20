@@ -957,6 +957,21 @@ button {
 
 @media (max-width: 700px) {
 
+    .profile {
+        position: relative;
+        z-index: 99999;
+        pointer-events: auto;
+        touch-action: manipulation;
+    }
+
+    .username {
+        pointer-events: auto;
+        cursor: pointer;
+    }
+
+
+
+   
     .guest-popup {
         width: min(460px, calc(100vw - 30px));
     }
