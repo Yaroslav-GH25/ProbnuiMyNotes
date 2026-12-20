@@ -1005,7 +1005,9 @@ button {
     }
 
   .account-popup {
-    left: -50px;
+    position: absolute;
+    top: calc(100% + 35px);
+    left: -100px;
     transform: scale(0.5);
     transform-origin: top left;
   }
