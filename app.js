@@ -576,7 +576,7 @@ document.querySelectorAll(".note-card").forEach(card => {
 ========================================= */
 
 (() => {
-    const profile = document.querySelector(".profile");
+    const profile = document.querySelector(".username");
 
     const guestAccount = document.getElementById("guestAccount");
     const registeredAccount = document.getElementById("registeredAccount");
