@@ -969,37 +969,53 @@ button {
         cursor: pointer;
     }
 
+    /* Компактная плашка гостя на телефоне */
+
+    .guest-popup {
+        width: 250px !important;
+        max-width: calc(100vw - 20px);
+        padding: 14px;
+        box-sizing: border-box;
+    }
+
+    .guest-popup .popup-heading {
+        gap: 10px;
+    }
+
+    .guest-popup .popup-avatar {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
+
+    .guest-popup .popup-heading h3 {
+        font-size: 16px;
+    }
+
+    .guest-popup .popup-heading p {
+        font-size: 12px;
+    }
+
+    .guest-popup .popup-divider {
+        margin: 12px 0;
+    }
+
+    .guest-popup .popup-action {
+        gap: 8px;
+        padding: 8px 4px;
+        font-size: 15px;
+    }
+
+    .guest-popup .popup-action span {
+        width: 25px;
+        font-size: 19px;
+    }
 
 
    
-    .guest-popup {
-        width: 280px !important;
-    max-width: calc(100vw - 24px);
-    padding: 15px;
-    box-sizing: border-box;
-    }
 
-    .registered-popup {
-        width: 320px !important;
-    max-width: calc(100vw - 24px);
-    padding: 15px;
-    box-sizing: border-box;
-    }
-
-    .registered-header h2 {
-        font-size: 25px;
-    }
-
-    .registered-avatar {
-        width: 75px;
-        height: 75px;
-        font-size: 42px;
-    }
-
-    .registered-detail {
-        align-items: flex-start;
-        flex-direction: column;
-    }
+   
+   
 
     .registered-status {
         font-size: 13px;
