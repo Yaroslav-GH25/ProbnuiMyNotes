@@ -973,12 +973,17 @@ button {
 
    
     .guest-popup {
-        width: min(460px, calc(100vw - 30px));
+        width: 280px !important;
+    max-width: calc(100vw - 24px);
+    padding: 15px;
+    box-sizing: border-box;
     }
 
     .registered-popup {
-        width: min(650px, calc(100vw - 30px));
-        padding: 22px;
+        width: 320px !important;
+    max-width: calc(100vw - 24px);
+    padding: 15px;
+    box-sizing: border-box;
     }
 
     .registered-header h2 {
