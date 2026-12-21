@@ -1,6 +1,15 @@
+<!DOCTYPE html>
+<html lang="ru">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyNotes — Авторизация</title>
+
+    <link rel="stylesheet" href="styles/auth.css">
+</head>
 <body>
-    <main class="auth-page">
+    <main class="auth-page" id="registerSection">
 
         <section class="auth-card">
 
@@ -69,7 +78,6 @@
         </section>
 
     </main>
-</body>
 
 
 
@@ -79,7 +87,8 @@
 
 
 
-<main class="login-screen">
+
+<main class="login-screen" id="loginSection">
 
     <section class="login-card">
 
@@ -154,5 +163,21 @@
 
 </main>
 
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get("mode");
 
+    const loginSection = document.getElementById("loginSection");
+    const registerSection = document.getElementById("registerSection");
 
+    if (mode === "register") {
+        loginSection.style.display = "none";
+        registerSection.style.display = "flex";
+    } else {
+        loginSection.style.display = "flex";
+        registerSection.style.display = "none";
+    }
+</script>
+
+</body>
+</html>
