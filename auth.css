@@ -267,3 +267,302 @@
         border-radius: 14px;
     }
 }
+
+
+
+
+
+
+
+
+
+/* =====================================
+   ЭКРАН ВХОДА
+===================================== */
+
+.login-screen {
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 20px;
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(
+            ellipse at 5% 10%,
+            #c9e0ff 0%,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 95% 90%,
+            #c6ddff 0%,
+            transparent 45%
+        ),
+        #edf4ff;
+
+    font-family: Arial, sans-serif;
+    color: #142b50;
+}
+
+/* Белая панель */
+
+.login-card {
+    width: 100%;
+    max-width: 748px;
+    min-height: 830px;
+
+    padding: 30px 52px 70px;
+    box-sizing: border-box;
+
+    background: #fff;
+    border: 1px solid #dce8fa;
+    border-radius: 48px;
+
+    box-shadow: 0 15px 40px
+        rgba(48, 104, 180, 0.13);
+
+    text-align: center;
+}
+
+/* Логотип */
+
+.login-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.login-logo-icon {
+    width: 126px;
+    height: 118px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg, #3195ff, #1260df
+    );
+
+    border-radius: 28px;
+}
+
+.login-logo-icon svg {
+    width: 75px;
+    height: 75px;
+}
+
+.login-logo span {
+    font-size: 64px;
+    font-weight: 700;
+    color: #102750;
+}
+
+/* Заголовок */
+
+.login-card h1 {
+    font-size: 48px;
+    margin: 25px 0 12px;
+}
+
+.login-description {
+    font-size: 28px;
+    line-height: 1.25;
+    color: #7185aa;
+
+    margin: 0 0 30px;
+}
+
+/* Поля */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.login-input {
+    height: 78px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 25px;
+    box-sizing: border-box;
+
+    border: 2px solid #dce4f1;
+    border-radius: 27px;
+
+    transition: border-color 0.2s;
+}
+
+.login-input:focus-within {
+    border-color: #3189f5;
+}
+
+.login-input-icon {
+    font-size: 34px;
+    color: #263f6b;
+    margin-right: 35px;
+}
+
+.login-input input {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-size: 26px;
+    color: #142b50;
+}
+
+.login-input input::placeholder {
+    color: #91a2c2;
+}
+
+/* Кнопка входа */
+
+.login-submit {
+    height: 83px;
+    margin-top: 7px;
+
+    border: none;
+    border-radius: 27px;
+
+    background: linear-gradient(
+        110deg, #318fff, #2480f2
+    );
+
+    color: white;
+    font-size: 30px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.login-submit:hover {
+    background: #176fe5;
+}
+
+/* Нижняя часть */
+
+.login-register {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 28px;
+    margin-top: 32px;
+
+    font-size: 25px;
+}
+
+.login-register a {
+    text-decoration: none;
+
+    color: #1979ee;
+    background: #eaf2ff;
+
+    border: 1px solid #dce9ff;
+    border-radius: 22px;
+
+    padding: 20px 38px;
+    font-weight: 600;
+}
+
+/* =====================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+===================================== */
+
+@media (max-width: 700px) {
+
+    .login-screen {
+        padding: 20px 14px;
+    }
+
+    .login-card {
+        min-height: auto;
+        padding: 28px 20px 35px;
+        border-radius: 30px;
+    }
+
+    .login-logo {
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .login-logo-icon {
+        width: 65px;
+        height: 65px;
+        border-radius: 17px;
+    }
+
+    .login-logo-icon svg {
+        width: 43px;
+        height: 43px;
+    }
+
+    .login-logo span {
+        font-size: 34px;
+    }
+
+    .login-card h1 {
+        font-size: 30px;
+        margin-top: 18px;
+    }
+
+    .login-description {
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    .login-form {
+        gap: 14px;
+    }
+
+    .login-input {
+        height: 57px;
+        padding: 0 15px;
+        border-radius: 17px;
+    }
+
+    .login-input-icon {
+        font-size: 23px;
+        margin-right: 18px;
+    }
+
+    .login-input input {
+        font-size: 17px;
+    }
+
+    .login-submit {
+        height: 60px;
+        font-size: 19px;
+        border-radius: 17px;
+    }
+
+    .login-register {
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 15px;
+    }
+
+    .login-register a {
+        padding: 12px 20px;
+        border-radius: 14px;
+    }
+}
+
+
+
+
