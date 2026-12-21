@@ -685,19 +685,19 @@ document.querySelectorAll(".note-card").forEach(card => {
         }
     });
 
-    // Переход на страницу входа
-    if (loginButton) {
-        loginButton.addEventListener("click", () => {
-            window.location.href = "login.html";
-        });
-    }
+   // Кнопка «Войти»
+if (loginButton) {
+    loginButton.addEventListener("click", () => {
+        window.location.href = "login.html?mode=login";
+    });
+}
 
-    // Переход сразу к регистрации
-    if (registerButton) {
-        registerButton.addEventListener("click", () => {
-            window.location.href = "login.html?mode=register";
-        });
-    }
+// Кнопка «Зарегистрироваться»
+if (registerButton) {
+    registerButton.addEventListener("click", () => {
+        window.location.href = "login.html?mode=register";
+    });
+}
 
     // Смена пароля
     if (changePasswordButton) {
