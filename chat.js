@@ -16,3 +16,12 @@ if (savedNote) {
         console.error("Ошибка загрузки названия конспекта:", error);
     }
 }
+
+
+// Запрет масштабирования через Ctrl + колесо мыши
+document.addEventListener("wheel", (event) => {
+    if (event.ctrlKey) {
+        event.preventDefault();
+    }
+}, { passive: false });
+
