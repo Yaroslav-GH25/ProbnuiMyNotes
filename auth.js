@@ -449,5 +449,15 @@ document.addEventListener("DOMContentLoaded", () => {
         deleteAccount: deleteAccount
     };
 
+  // Запрет масштабирования через Ctrl + колесо мыши
+document.addEventListener("wheel", (event) => {
+    if (event.ctrlKey) {
+        event.preventDefault();
+    }
+}, { passive: false });
+
+
+
+   
 
 });
