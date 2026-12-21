@@ -111,8 +111,7 @@ button {
 .username {
     font-size: 30px;
     font-weight: 600;
-    cursor: pointer;
-    pointer-events: auto;
+    
 }
 
 .status {
