@@ -30,6 +30,11 @@ body {
     overflow-x: hidden;
 }
 
+
+html {
+    zoom: 1;
+}
+
 button {
     font-family: inherit;
     cursor: pointer;
@@ -708,7 +713,7 @@ button {
 .account-popup {
     position: absolute;
     top: calc(100% + 25px);
-    left: -900px;
+    left: -600px;
 
     background: #FFFFFF;
     color: #142B50;
