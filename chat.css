@@ -50,6 +50,11 @@ body::after {
 }
 
 
+html {
+    zoom: 0.67;
+}
+
+
 /* Общая страница */
 
 .page {
@@ -560,4 +565,9 @@ body::after {
         width: 24px;
         height: 24px;
     }
+
+    html {
+    zoom: 1;
+    }
+    
 }
