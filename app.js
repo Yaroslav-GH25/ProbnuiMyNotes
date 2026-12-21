@@ -639,7 +639,7 @@ document.querySelectorAll(".note-card").forEach(card => {
     // Открываем плашку нажатием на профиль
     if (username) {
         username.addEventListener("click", async (event) => {
-         alert("Нажатие на имя работает!");
+       
             event.stopPropagation();
 
             const isOpen =
