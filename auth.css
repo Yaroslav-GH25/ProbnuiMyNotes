@@ -94,6 +94,10 @@
     margin: 0 0 30px;
 }
 
+html {
+    zoom: 0.75;
+}
+
 /* Поля ввода */
 
 .auth-form {
