@@ -713,7 +713,7 @@ button {
 .account-popup {
     position: absolute;
     top: calc(100% + 25px);
-    left: -400px;
+    left: -900px;
 
     background: #FFFFFF;
     color: #142B50;
