@@ -1,302 +1,269 @@
-/* =====================================
-   АВТОРИЗАЦИЯ
-===================================== */
-
 
 /* =====================================
-   ОБЛАСТЬ ПРОФИЛЯ
+   СТРАНИЦА РЕГИСТРАЦИИ
 ===================================== */
 
-.profile-area {
-    position: relative;
-    display: inline-block;
-}
-
-
-/* =====================================
-   ОБЩИЕ СТИЛИ ПЛАШЕК
-===================================== */
-
-.account-popup {
-    position: absolute;
-    top: calc(100% + 22px);
-    left: 0;
-
-    background: #FFFFFF;
-    color: #142B50;
-
-    border-radius: 22px;
-    box-shadow: 0 12px 35px rgba(35, 75, 130, 0.16);
-
-    z-index: 2000;
-    font-family: inherit;
-}
-
-.account-popup[hidden] {
-    display: none !important;
-}
-
-
-/* =====================================
-   ПЛАШКА ГОСТЯ
-===================================== */
-
-.guest-popup {
-    width: 460px;
-    padding: 26px 30px;
-}
-
-.popup-heading {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-}
-
-.popup-avatar {
-    width: 90px;
-    height: 90px;
-
-    flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: #DCEAFF;
-    color: #1976E8;
-
-    border-radius: 50%;
-    font-size: 45px;
-}
-
-.popup-heading h3 {
-    margin: 0 0 7px;
-    font-size: 25px;
-}
-
-.popup-heading p {
-    margin: 0;
-    color: #65758F;
-    font-size: 17px;
-}
-
-.popup-divider {
-    height: 1px;
-    background: #E1E7F0;
-    margin: 22px 0;
-}
-
-.popup-action {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-
+.auth-page {
+    min-height: 100vh;
     width: 100%;
-    padding: 13px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    box-sizing: border-box;
 
-    border: none;
-    background: transparent;
+    background:
+        radial-gradient(
+            ellipse at 10% 10%,
+            #c9e0ff 0%,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 90% 90%,
+            #c6ddff 0%,
+            transparent 45%
+        ),
+        #edf4ff;
 
-    color: #142B50;
-    font-size: 21px;
-    text-align: left;
-
-    cursor: pointer;
-    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    color: #142b50;
 }
 
-.popup-action span {
-    width: 40px;
-    font-size: 30px;
+/* Основная белая панель */
+
+.auth-card {
+    width: 100%;
+    max-width: 748px;
+    padding: 30px 52px 25px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+    border: 1px solid #dce8fa;
+    border-radius: 48px;
+
+    box-shadow:
+        0 15px 40px rgba(48, 104, 180, 0.13);
+
     text-align: center;
 }
 
-.popup-action:hover {
-    background: #F0F5FF;
-}
+/* Логотип */
 
-
-/* =====================================
-   ПЛАШКА ЗАРЕГИСТРИРОВАННОГО
-===================================== */
-
-.registered-popup {
-    width: 650px;
-    padding: 30px 35px;
-}
-
-.registered-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.registered-header h2 {
-    margin: 0;
-    font-size: 32px;
-    color: #142B50;
-}
-
-.popup-close {
-    width: 58px;
-    height: 58px;
-
-    border: none;
-    border-radius: 17px;
-
-    background: #EDF2FA;
-    color: #142B50;
-
-    font-size: 40px;
-    cursor: pointer;
-}
-
-.registered-user {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-
-    margin: 30px 0;
-}
-
-.registered-avatar {
-    width: 120px;
-    height: 120px;
-
-    flex-shrink: 0;
-
+.auth-logo {
     display: flex;
     align-items: center;
     justify-content: center;
-
-    background: #DCEAFF;
-    color: #1976E8;
-
-    border-radius: 50%;
-    font-size: 65px;
+    gap: 30px;
+    margin-bottom: 30px;
 }
 
-.registered-name {
+.auth-logo-icon {
+    width: 126px;
+    height: 118px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(135deg, #3195ff, #1260df);
+    color: white;
+
+    border-radius: 28px;
+    font-size: 65px;
+    font-weight: bold;
+}
+
+.auth-logo span {
+    font-size: 64px;
+    font-weight: 700;
+    color: #102750;
+}
+
+/* Заголовок */
+
+.auth-card h1 {
+    font-size: 48px;
+    margin: 25px 0 12px;
+    font-weight: 700;
+}
+
+.auth-description {
+    font-size: 28px;
+    line-height: 1.25;
+    color: #7185aa;
+    margin: 0 0 30px;
+}
+
+/* Поля ввода */
+
+.auth-form {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 20px;
 }
 
-.registered-name span,
-.registered-detail > span {
-    color: #65758F;
-    font-size: 19px;
-}
-
-.registered-name strong {
-    color: #142B50;
-    font-size: 30px;
-}
-
-.registered-detail {
+.auth-input {
+    height: 78px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 15px;
 
-    margin: 25px 0;
+    border: 2px solid #dce4f1;
+    border-radius: 27px;
+
+    padding: 0 25px;
+    box-sizing: border-box;
+
+    transition: border-color 0.2s;
 }
 
-.registered-status {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    padding: 12px 17px;
-
-    background: #D8F8E9;
-    color: #087C49;
-
-    border: 1px solid #B9EFD5;
-    border-radius: 30px;
-
-    font-size: 16px;
-    font-weight: 600;
+.auth-input:focus-within {
+    border-color: #3189f5;
 }
 
-.registered-status span {
-    font-size: 20px;
+.input-icon {
+    font-size: 34px;
+    color: #263f6b;
+    margin-right: 35px;
 }
 
-.password-display {
+.auth-input input {
+    width: 100%;
+    height: 100%;
+
     border: none;
+    outline: none;
     background: transparent;
 
-    color: #142B50;
-    font-size: 23px;
-    letter-spacing: 3px;
-
-    cursor: pointer;
+    font-size: 26px;
+    color: #142b50;
 }
 
-.registered-logout {
+.auth-input input::placeholder {
+    color: #91a2c2;
+}
+
+/* Кнопка регистрации */
+
+.auth-submit {
+    height: 83px;
+    margin-top: 2px;
+
+    border: none;
+    border-radius: 27px;
+
+    background: linear-gradient(110deg, #318fff, #2480f2);
+    color: white;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.auth-submit:hover {
+    background: #176fe5;
+}
+
+/* Нижняя часть */
+
+.auth-switch {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 18px;
+    gap: 28px;
 
-    width: 100%;
-    padding: 20px;
+    margin-top: 27px;
+    font-size: 25px;
+}
 
-    margin-top: 30px;
+.auth-switch a {
+    text-decoration: none;
+    color: #1979ee;
 
-    background: #FFE1E7;
-    color: #D71932;
+    background: #eaf2ff;
+    border: 1px solid #dce9ff;
 
-    border: 1px solid #F8C4CF;
-    border-radius: 18px;
+    border-radius: 22px;
+    padding: 17px 38px;
 
-    font-size: 22px;
     font-weight: 600;
-
-    cursor: pointer;
 }
-
-.registered-logout:hover {
-    background: #FFD3DC;
-}
-
 
 /* =====================================
-   АДАПТАЦИЯ
+   МОБИЛЬНАЯ ВЕРСИЯ
 ===================================== */
 
 @media (max-width: 700px) {
 
-    .guest-popup {
-        width: min(460px, calc(100vw - 30px));
+    .auth-page {
+        padding: 20px 14px;
     }
 
-    .registered-popup {
-        width: min(650px, calc(100vw - 30px));
-        padding: 22px;
+    .auth-card {
+        padding: 28px 20px;
+        border-radius: 30px;
     }
 
-    .registered-header h2 {
-        font-size: 25px;
+    .auth-logo {
+        gap: 15px;
+        margin-bottom: 22px;
     }
 
-    .registered-avatar {
-        width: 75px;
-        height: 75px;
-        font-size: 42px;
+    .auth-logo-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 38px;
+        border-radius: 17px;
     }
 
-    .registered-detail {
-        align-items: flex-start;
-        flex-direction: column;
+    .auth-logo span {
+        font-size: 34px;
     }
 
-    .registered-status {
-        font-size: 13px;
+    .auth-card h1 {
+        font-size: 30px;
+        margin-top: 18px;
     }
 
-    .registered-logout {
+    .auth-description {
         font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    .auth-form {
+        gap: 14px;
+    }
+
+    .auth-input {
+        height: 57px;
+        padding: 0 15px;
+        border-radius: 17px;
+    }
+
+    .input-icon {
+        font-size: 23px;
+        margin-right: 18px;
+    }
+
+    .auth-input input {
+        font-size: 17px;
+    }
+
+    .auth-submit {
+        height: 60px;
+        font-size: 19px;
+        border-radius: 17px;
+    }
+
+    .auth-switch {
+        gap: 12px;
+        flex-wrap: wrap;
+        font-size: 15px;
+    }
+
+    .auth-switch a {
+        padding: 12px 20px;
+        border-radius: 14px;
     }
 }
