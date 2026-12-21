@@ -1028,7 +1028,7 @@ button {
  .account-popup {
     position: absolute;
     top: calc(100% + 30px);
-    left: -150px;
+    left: -100px;
 
     width: min(280px, calc(100vw - 24px));
     max-width: calc(100vw - 24px);
