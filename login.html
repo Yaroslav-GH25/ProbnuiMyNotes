@@ -70,3 +70,89 @@
 
     </main>
 </body>
+
+
+
+
+
+
+
+
+
+<main class="login-screen">
+
+    <section class="login-card">
+
+        <!-- Логотип -->
+        <div class="login-logo">
+            <div class="login-logo-icon">
+                <svg viewBox="0 0 64 64" fill="none">
+                    <rect x="12" y="8" width="36" height="46"
+                        rx="5" stroke="white" stroke-width="4"/>
+                    <path d="M20 20H40M20 29H40M20 38H34"
+                        stroke="white" stroke-width="4"
+                        stroke-linecap="round"/>
+                    <path d="M39 48L52 22L57 26L44 51L37 54Z"
+                        fill="white"/>
+                </svg>
+            </div>
+
+            <span>MyNotes</span>
+        </div>
+
+        <!-- Заголовок -->
+        <h1>Вход</h1>
+
+        <p class="login-description">
+            Введи свои данные, чтобы<br>
+            продолжить работу с приложением
+        </p>
+
+        <!-- Форма входа -->
+        <form class="login-form" id="loginForm">
+
+            <div class="login-input">
+                <span class="login-input-icon">♙</span>
+
+                <input
+                    type="text"
+                    id="loginName"
+                    placeholder="Имя"
+                    required
+                >
+            </div>
+
+            <div class="login-input">
+                <span class="login-input-icon">♙</span>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Пароль"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-submit">
+                Войти
+            </button>
+
+        </form>
+
+        <!-- Переход к регистрации -->
+        <div class="login-register">
+
+            <span>Нет аккаунта?</span>
+
+            <a href="login.html?mode=register">
+                Зарегистрироваться
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
