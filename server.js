@@ -7,7 +7,7 @@ const PgSession = require("connect-pg-simple")(session);
 const path = require("path");
 
 const pool = require("./database");
-const authRoutes = require("./auth");
+const authRoutes = require("./authes");
 
 const app = express();
 
