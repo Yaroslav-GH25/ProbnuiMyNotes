@@ -8,6 +8,7 @@ const path = require("path");
 
 const pool = require("./database");
 const authRoutes = require("./authes");
+const aiRoutes = require("./ai");
 
 const app = express();
 
@@ -56,6 +57,7 @@ app.use(
 
 // Маршруты авторизации
 app.use("/api/auth", authRoutes);
+app.use("/api/ai", aiRoutes);
 
 // Папка с JavaScript-файлами
 app.use(
