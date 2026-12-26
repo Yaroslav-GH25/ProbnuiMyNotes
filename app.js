@@ -458,9 +458,53 @@ document.querySelectorAll(".note-card").forEach(card => {
     });
 
 
-    // ==========================================
-    // 9. ИЗМЕНЕНИЕ ИМЕНИ
-    // ==========================================
+   // ==========================================
+// 10. ОБРАБОТКА ТЕКСТА ЧЕРЕЗ ИИ
+// ==========================================
+
+async function createStructuredNote(transcribedText) {
+
+    try {
+        const response = await fetch("/api/ai/structure-note", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                text: transcribedText
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message || "Не удалось создать конспект."
+            );
+        }
+
+        const noteId = "note-" + Date.now();
+
+        const noteData = {
+            title: data.note.title,
+            theme: data.note.theme,
+            content: data.note.content,
+            date: new Date().toLocaleDateString("ru-RU")
+        };
+
+        localStorage.setItem(
+            `mynotes_note_${noteId}`,
+            JSON.stringify(noteData)
+        );
+
+        window.location.href =
+            "note.html?noteId=" + encodeURIComponent(noteId);
+
+    } catch (error) {
+        console.error("Ошибка обработки текста:", error);
+        alert(error.message || "Ошибка подключения к серверу.");
+    }
+}
 
   
    
