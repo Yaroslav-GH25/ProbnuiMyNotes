@@ -373,8 +373,16 @@ shouldRestartRecognition = false;
 
 shouldRestartRecognition = false;
 
-if (speechRecognition) {
-    speechRecognition.stop();
+             
+if (speechRecognition && !recognitionStopped) {
+
+    try {
+        speechRecognition.stop();
+    } catch (error) {
+        console.error("Ошибка остановки распознавания:", error);
+        recognitionStopped = true;
+    }
+
 } else {
     recognitionStopped = true;
 }
@@ -385,9 +393,21 @@ finishRecordingProcessing();
 
             mediaRecorder.start();
 
-            isRecording = true;
-            isPaused = false;
-            startSpeechRecognition();
+isRecording = true;
+isPaused = false;
+
+try {
+    startSpeechRecognition();
+} catch (error) {
+
+    console.error("Ошибка запуска распознавания:", error);
+
+    recognitionError = error.message;
+    shouldRestartRecognition = false;
+
+    stopRecording();
+    return;
+}
 
             recordingControls.hidden = false;
 
