@@ -84,56 +84,9 @@ document.querySelectorAll(".note-card").forEach(card => {
     const recorderDescription = recorder.querySelector("p");
 
     const notesContainer = document.querySelector(".notes-container");
+ 
     // Загружаем сохранённые названия и темы конспектов
-// ======================================
-// ЗАГРУЗКА НАЗВАНИЯ И ТЕМЫ КОНСПЕКТОВ
-// ======================================
 
-document.querySelectorAll(".note-card").forEach(card => {
-
-    const noteId = card.dataset.noteId;
-
-    if (!noteId) return;
-
-    const titleElement = card.querySelector(".note-info h3");
-    const subtitleElement = card.querySelector(".note-info p");
-
-    if (!titleElement || !subtitleElement) return;
-
-    try {
-
-        const saved = localStorage.getItem(
-            `mynotes_note_${noteId}`
-        );
-
-        if (!saved) return;
-
-        const data = JSON.parse(saved);
-
-        // Обновляем название
-        if (data.title) {
-            titleElement.textContent = data.title;
-        }
-
-        // Получаем дату из исходного текста
-        const originalText = subtitleElement.textContent;
-
-        const date = originalText
-            .split(/[•·]/)
-            .pop()
-            .trim();
-
-        // Формируем подпись заново, без дублирования
-        if (data.theme) {
-            subtitleElement.textContent =
-                `${data.theme} • ${date}`;
-        }
-
-    } catch (error) {
-        console.error("Ошибка загрузки конспекта:", error);
-    }
-
-});
 
     // ==========================================
     // 2. ПЕРЕМЕННЫЕ ЗАПИСИ
@@ -269,25 +222,37 @@ function startSpeechRecognition() {
         }
     };
 
-    speechRecognition.onend = () => {
 
-        if (shouldRestartRecognition && isRecording) {
+speechRecognition.onend = () => {
 
-            try {
-                speechRecognition.start();
-            } catch (error) {
-                console.error(
-                    "Ошибка повторного запуска распознавания:",
-                    error
-                );
-            }
+    if (shouldRestartRecognition && isRecording && !isPaused) {
 
-        } else {
+        try {
+            speechRecognition.start();
 
+        } catch (error) {
+
+            console.error(
+                "Ошибка повторного запуска распознавания:",
+                error
+            );
+
+            recognitionError =
+                "Не удалось повторно запустить распознавание речи.";
+
+            shouldRestartRecognition = false;
             recognitionStopped = true;
-            finishRecordingProcessing();
+
+            stopRecording();
         }
-    };
+
+    } else {
+
+        recognitionStopped = true;
+        finishRecordingProcessing();
+    }
+
+};
 
     recognitionStopped = false;
     shouldRestartRecognition = true;
@@ -458,44 +423,65 @@ finishRecordingProcessing();
     // 6. ПАУЗА И ВОЗОБНОВЛЕНИЕ
     // ==========================================
 
-    function togglePause() {
+   function togglePause() {
 
-        if (!mediaRecorder || !isRecording) {
-            return;
-        }
-
-        if (!isPaused) {
-
-            // Ставим запись на паузу
-            mediaRecorder.pause();
-
-            isPaused = true;
-
-            pauseButton.textContent = "Продолжить";
-
-            recorderTitle.textContent = "Запись приостановлена";
-            recorderDescription.textContent =
-                "Нажмите «Продолжить», чтобы возобновить запись";
-
-            microphoneButton.classList.remove("recording");
-
-        } else {
-
-            // Продолжаем запись
-            mediaRecorder.resume();
-
-            isPaused = false;
-
-            pauseButton.textContent = "Пауза";
-
-            recorderTitle.textContent = "Идёт запись";
-            recorderDescription.textContent =
-                "Вы можете приостановить запись или завершить её";
-
-            microphoneButton.classList.add("recording");
-        }
+    if (!mediaRecorder || !isRecording) {
+        return;
     }
 
+    if (!isPaused) {
+
+        // Ставим запись и распознавание на паузу
+        mediaRecorder.pause();
+
+        shouldRestartRecognition = false;
+
+        if (speechRecognition) {
+            speechRecognition.stop();
+        }
+
+        isPaused = true;
+
+        pauseButton.textContent = "Продолжить";
+
+        recorderTitle.textContent = "Запись приостановлена";
+        recorderDescription.textContent =
+            "Нажмите «Продолжить», чтобы возобновить запись";
+
+        microphoneButton.classList.remove("recording");
+
+    } else {
+
+        // Возобновляем запись
+        mediaRecorder.resume();
+
+        isPaused = false;
+
+        shouldRestartRecognition = true;
+
+        // Если распознавание уже остановилось — запускаем снова
+        if (speechRecognition && recognitionStopped) {
+
+            try {
+                recognitionStopped = false;
+                speechRecognition.start();
+
+            } catch (error) {
+                console.error("Ошибка возобновления распознавания:", error);
+                recognitionError = "Не удалось возобновить распознавание речи.";
+                stopRecording();
+            }
+        }
+
+        pauseButton.textContent = "Пауза";
+
+        recorderTitle.textContent = "Идёт запись";
+        recorderDescription.textContent =
+            "Вы можете приостановить запись или завершить её";
+
+        microphoneButton.classList.add("recording");
+    }
+}
 
     // ==========================================
     // 7. ЗАВЕРШЕНИЕ ЗАПИСИ
