@@ -147,6 +147,16 @@ document.querySelectorAll(".note-card").forEach(card => {
     let isPaused = false;
 
     let lastRecordingBlob = null;
+ 
+// Распознавание речи
+let speechRecognition = null;
+let recognizedText = "";
+let recognitionError = null;
+let recognitionStopped = true;
+let recorderStopped = false;
+let shouldRestartRecognition = false;
+
+ 
 
 
     // ==========================================
@@ -209,7 +219,119 @@ document.querySelectorAll(".note-card").forEach(card => {
     // ==========================================
     // 5. НАЧАЛО ЗАПИСИ
     // ==========================================
+function startSpeechRecognition() {
 
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        throw new Error(
+            "Ваш браузер не поддерживает распознавание речи."
+        );
+    }
+
+    speechRecognition = new SpeechRecognition();
+
+    speechRecognition.lang = "ru-RU";
+    speechRecognition.continuous = true;
+    speechRecognition.interimResults = false;
+
+    speechRecognition.onresult = (event) => {
+
+        for (
+            let i = event.resultIndex;
+            i < event.results.length;
+            i++
+        ) {
+            if (event.results[i].isFinal) {
+                recognizedText +=
+                    event.results[i][0].transcript + " ";
+            }
+        }
+    };
+
+    speechRecognition.onerror = (event) => {
+
+        if (
+            event.error !== "no-speech" &&
+            event.error !== "aborted"
+        ) {
+            recognitionError = event.error;
+            shouldRestartRecognition = false;
+
+            if (
+                mediaRecorder &&
+                mediaRecorder.state !== "inactive"
+            ) {
+                mediaRecorder.stop();
+            }
+        }
+    };
+
+    speechRecognition.onend = () => {
+
+        if (shouldRestartRecognition && isRecording) {
+
+            try {
+                speechRecognition.start();
+            } catch (error) {
+                console.error(
+                    "Ошибка повторного запуска распознавания:",
+                    error
+                );
+            }
+
+        } else {
+
+            recognitionStopped = true;
+            finishRecordingProcessing();
+        }
+    };
+
+    recognitionStopped = false;
+    shouldRestartRecognition = true;
+
+    speechRecognition.start();
+}
+
+
+
+
+
+
+function finishRecordingProcessing() {
+
+    if (!recorderStopped || !recognitionStopped) {
+        return;
+    }
+
+    if (recognitionError) {
+        alert(
+            "Ошибка распознавания речи: " +
+            recognitionError
+        );
+        return;
+    }
+
+    if (!recognizedText.trim()) {
+        alert(
+            "Не удалось распознать речь. " +
+            "Попробуйте записать ещё раз."
+        );
+        return;
+    }
+
+    createStructuredNote(recognizedText.trim());
+}
+
+ 
+
+
+ 
+
+
+ 
     async function startRecording() {
 
         try {
@@ -227,9 +349,15 @@ document.querySelectorAll(".note-card").forEach(card => {
                 audio: true
             });
 
-            audioChunks = [];
+           audioChunks = [];
 
-            lastRecordingBlob = null;
+lastRecordingBlob = null;
+
+recognizedText = "";
+recognitionError = null;
+recorderStopped = false;
+recognitionStopped = true;
+shouldRestartRecognition = false;
 
             // Создаём объект записи
             mediaRecorder = new MediaRecorder(audioStream);
@@ -276,17 +404,25 @@ document.querySelectorAll(".note-card").forEach(card => {
                     lastRecordingBlob
                 );
 
-                alert(
-                    "Запись завершена. " +
-                    "Сохранение в конспект подключим через сервер."
-                );
+                recorderStopped = true;
 
+shouldRestartRecognition = false;
+
+if (speechRecognition) {
+    speechRecognition.stop();
+} else {
+    recognitionStopped = true;
+}
+
+finishRecordingProcessing();
+             
             };
 
             mediaRecorder.start();
 
             isRecording = true;
             isPaused = false;
+            startSpeechRecognition();
 
             recordingControls.hidden = false;
 
@@ -372,6 +508,7 @@ document.querySelectorAll(".note-card").forEach(card => {
         }
 
         if (mediaRecorder.state !== "inactive") {
+            shouldRestartRecognition = false;
             mediaRecorder.stop();
         }
     }
