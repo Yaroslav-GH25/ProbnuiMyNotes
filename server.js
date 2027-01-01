@@ -59,27 +59,12 @@ app.use(
 app.use("/api/auth", authRoutes);
 app.use("/api/ai", aiRoutes);
 
-// Папка с JavaScript-файлами
-app.use(
-    "/Scripts",
-    express.static(path.join(__dirname, "../Scripts"))
-);
 
-// Папка со стилями
-app.use(
-    "/Styles",
-    express.static(path.join(__dirname, "../Styles"))
-);
-
-// HTML-файлы приложения
-app.use(
-    express.static(path.join(__dirname, "../MyNotes"))
-);
 
 // Главная страница
 app.get("/", (req, res) => {
     res.sendFile(
-        path.join(__dirname, "../MyNotes/index.html")
+        path.join(__dirname, "index.html")
     );
 });
 
