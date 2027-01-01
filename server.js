@@ -68,9 +68,11 @@ app.get("/", (req, res) => {
     );
 });
 
-// CSS-файл
 app.get("/style.css", (req, res) => {
-    res.sendFile(path.join(__dirname, "style.css"));
+    res.type("text/css");
+    res.sendFile("style.css", {
+        root: __dirname
+    });
 });
 
 
