@@ -59,6 +59,18 @@ app.use(
 app.use("/api/auth", authRoutes);
 app.use("/api/ai", aiRoutes);
 
+// Раздача CSS и JavaScript
+app.get("/:file", (req, res, next) => {
+    const file = req.params.file;
+
+    if (!/^[\w.-]+\.(css|js)$/.test(file)) {
+        return next();
+    }
+
+    res.sendFile(file, { root: __dirname }, (error) => {
+        if (error) next();
+    });
+});
 
 
 // Главная страница
@@ -68,12 +80,7 @@ app.get("/", (req, res) => {
     );
 });
 
-app.get("/style.css", (req, res) => {
-    res.type("text/css");
-    res.sendFile("style.css", {
-        root: __dirname
-    });
-});
+
 
 
 // Проверка состояния сервера
