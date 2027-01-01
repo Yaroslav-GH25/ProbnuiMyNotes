@@ -82,6 +82,43 @@ app.get("/", (req, res) => {
 
 
 
+// HTML-страницы приложения
+
+
+app.get("/chat.html", (req, res) => {
+    res.sendFile(path.join(__dirname, "chat.html"));
+});
+
+app.get("/note.html", (req, res) => {
+    res.sendFile(path.join(__dirname, "note.html"));
+});
+
+app.get("/login.html", (req, res) => {
+    res.sendFile(path.join(__dirname, "login.html"));
+});
+
+
+
+// CSS-файлы приложения
+
+app.get("/chat.css", (req, res) => {
+    res.sendFile(path.join(__dirname, "chat.css"));
+});
+
+app.get("/note.css", (req, res) => {
+    res.sendFile(path.join(__dirname, "note.css"));
+});
+
+app.get("/auth.css", (req, res) => {
+    res.sendFile(path.join(__dirname, "auth.css"));
+});
+
+
+
+
+
+
+
 
 // Проверка состояния сервера
 app.get("/api/status", (req, res) => {
