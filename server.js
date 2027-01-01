@@ -83,7 +83,9 @@ app.get("/", (req, res) => {
 
 
 // HTML-страницы приложения
-
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "index.html"));
+});
 
 app.get("/chat.html", (req, res) => {
     res.sendFile(path.join(__dirname, "chat.html"));
