@@ -68,6 +68,12 @@ app.get("/", (req, res) => {
     );
 });
 
+// CSS-файл
+app.get("/style.css", (req, res) => {
+    res.sendFile(path.join(__dirname, "style.css"));
+});
+
+
 // Проверка состояния сервера
 app.get("/api/status", (req, res) => {
     res.json({
