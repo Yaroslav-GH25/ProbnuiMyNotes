@@ -101,13 +101,8 @@ document.querySelectorAll(".note-card").forEach(card => {
 
     let lastRecordingBlob = null;
  
-// Распознавание речи
-let speechRecognition = null;
-let recognizedText = "";
-let recognitionError = null;
-let recognitionStopped = true;
+// Статус обработки аудиозаписи
 let recorderStopped = false;
-let shouldRestartRecognition = false;
 
  
 
@@ -169,127 +164,57 @@ let shouldRestartRecognition = false;
     recorder.appendChild(recordingControls);
 
 
-    // ==========================================
-    // 5. НАЧАЛО ЗАПИСИ
-    // ==========================================
-function startSpeechRecognition() {
+ 
 
-    const SpeechRecognition =
-        window.SpeechRecognition ||
-        window.webkitSpeechRecognition;
 
-    if (!SpeechRecognition) {
-        throw new Error(
-            "Ваш браузер не поддерживает распознавание речи."
-        );
+
+
+
+// Передача аудиофайла
+async function finishRecordingProcessing() {
+
+    if (!lastRecordingBlob || lastRecordingBlob.size === 0) {
+        alert("Аудиозапись не найдена.");
+        return;
     }
 
-    speechRecognition = new SpeechRecognition();
+    try {
 
-    speechRecognition.lang = "ru-RU";
-    speechRecognition.continuous = true;
-    speechRecognition.interimResults = false;
+        recorderTitle.textContent = "Отправка аудио...";
+        recorderDescription.textContent =
+            "Подготавливаем запись к обработке";
 
-    speechRecognition.onresult = (event) => {
+        const response = await fetch("/api/ai/transcribe", {
+            method: "POST",
+            headers: {
+                "Content-Type":
+                    lastRecordingBlob.type || "audio/webm"
+            },
+            body: lastRecordingBlob
+        });
 
-        for (
-            let i = event.resultIndex;
-            i < event.results.length;
-            i++
-        ) {
-            if (event.results[i].isFinal) {
-                recognizedText +=
-                    event.results[i][0].transcript + " ";
-            }
-        }
-    };
+        const data = await response.json();
 
-    speechRecognition.onerror = (event) => {
-
-        if (
-            event.error !== "no-speech" &&
-            event.error !== "aborted"
-        ) {
-            recognitionError = event.error;
-            shouldRestartRecognition = false;
-
-            if (
-                mediaRecorder &&
-                mediaRecorder.state !== "inactive"
-            ) {
-                mediaRecorder.stop();
-            }
-        }
-    };
-
-
-speechRecognition.onend = () => {
-
-    if (shouldRestartRecognition && isRecording && !isPaused) {
-
-        try {
-            speechRecognition.start();
-
-        } catch (error) {
-
-            console.error(
-                "Ошибка повторного запуска распознавания:",
-                error
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message || "Не удалось обработать аудио."
             );
-
-            recognitionError =
-                "Не удалось повторно запустить распознавание речи.";
-
-            shouldRestartRecognition = false;
-            recognitionStopped = true;
-
-            stopRecording();
         }
 
-    } else {
+        if (!data.text || !data.text.trim()) {
+            throw new Error("Сервер не вернул распознанный текст.");
+        }
 
-        recognitionStopped = true;
-        finishRecordingProcessing();
+        createStructuredNote(data.text.trim());
+
+    } catch (error) {
+
+        console.error("Ошибка отправки аудио:", error);
+
+        alert("Не удалось обработать запись: " + error.message);
+
     }
-
-};
-
-    recognitionStopped = false;
-    shouldRestartRecognition = true;
-
-    speechRecognition.start();
 }
-
-
-
-
-
-
-function finishRecordingProcessing() {
-
-    if (!recorderStopped || !recognitionStopped) {
-        return;
-    }
-
-    if (recognitionError) {
-        alert(
-            "Ошибка распознавания речи: " +
-            recognitionError
-        );
-        return;
-    }
-
-    if (!recognizedText.trim()) {
-        alert(
-            "Не удалось распознать речь. " +
-            "Попробуйте записать ещё раз."
-        );
-        return;
-    }
-
-    createStructuredNote(recognizedText.trim());
-}
-
  
 
 
@@ -318,11 +243,7 @@ function finishRecordingProcessing() {
 
 lastRecordingBlob = null;
 
-recognizedText = "";
-recognitionError = null;
 recorderStopped = false;
-recognitionStopped = true;
-shouldRestartRecognition = false;
 
             // Создаём объект записи
             mediaRecorder = new MediaRecorder(audioStream);
@@ -369,25 +290,15 @@ shouldRestartRecognition = false;
                     lastRecordingBlob
                 );
 
-                recorderStopped = true;
 
-shouldRestartRecognition = false;
+             recorderStopped = true;
+
+            finishRecordingProcessing();
+
+
 
              
-if (speechRecognition && !recognitionStopped) {
-
-    try {
-        speechRecognition.stop();
-    } catch (error) {
-        console.error("Ошибка остановки распознавания:", error);
-        recognitionStopped = true;
-    }
-
-} else {
-    recognitionStopped = true;
-}
-
-finishRecordingProcessing();
+                
              
             };
 
@@ -396,18 +307,7 @@ finishRecordingProcessing();
 isRecording = true;
 isPaused = false;
 
-try {
-    startSpeechRecognition();
-} catch (error) {
 
-    console.error("Ошибка запуска распознавания:", error);
-
-    recognitionError = error.message;
-    shouldRestartRecognition = false;
-
-    stopRecording();
-    return;
-}
 
             recordingControls.hidden = false;
 
@@ -439,11 +339,12 @@ try {
     }
 
 
-    // ==========================================
-    // 6. ПАУЗА И ВОЗОБНОВЛЕНИЕ
-    // ==========================================
 
-   function togglePause() {
+// ==========================================
+// 6. ПАУЗА И ВОЗОБНОВЛЕНИЕ
+// ==========================================
+
+function togglePause() {
 
     if (!mediaRecorder || !isRecording) {
         return;
@@ -451,14 +352,8 @@ try {
 
     if (!isPaused) {
 
-        // Ставим запись и распознавание на паузу
+        // Приостанавливаем запись
         mediaRecorder.pause();
-
-        shouldRestartRecognition = false;
-
-        if (speechRecognition) {
-            speechRecognition.stop();
-        }
 
         isPaused = true;
 
@@ -477,22 +372,6 @@ try {
 
         isPaused = false;
 
-        shouldRestartRecognition = true;
-
-        // Если распознавание уже остановилось — запускаем снова
-        if (speechRecognition && recognitionStopped) {
-
-            try {
-                recognitionStopped = false;
-                speechRecognition.start();
-
-            } catch (error) {
-                console.error("Ошибка возобновления распознавания:", error);
-                recognitionError = "Не удалось возобновить распознавание речи.";
-                stopRecording();
-            }
-        }
-
         pauseButton.textContent = "Пауза";
 
         recorderTitle.textContent = "Идёт запись";
@@ -503,36 +382,22 @@ try {
     }
 }
 
+
+ 
     // ==========================================
-    // 7. ЗАВЕРШЕНИЕ ЗАПИСИ
-    // ==========================================
+// 7. ЗАВЕРШЕНИЕ ЗАПИСИ
+// ==========================================
 
-    function stopRecording() {
+function stopRecording() {
 
-        if (!mediaRecorder || !isRecording) {
-            return;
-        }
-
-        if (mediaRecorder.state !== "inactive") {
-            shouldRestartRecognition = false;
-            mediaRecorder.stop();
-        }
+    if (!mediaRecorder || !isRecording) {
+        return;
     }
 
-
-    // Нажатие на микрофон начинает запись
-    microphoneButton.addEventListener("click", () => {
-
-        if (!isRecording) {
-            startRecording();
-        }
-
-    });
-
-    pauseButton.addEventListener("click", togglePause);
-
-    stopButton.addEventListener("click", stopRecording);
-
+    if (mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+    }
+}
 
     // ==========================================
     // 8. СМЕНА АВАТАРА
