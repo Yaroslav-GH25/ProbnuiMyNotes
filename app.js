@@ -78,6 +78,11 @@ document.querySelectorAll(".note-card").forEach(card => {
 
     const status = document.querySelector(".status");
     const microphoneButton = document.querySelector(".microphone-button");
+    microphoneButton.addEventListener("click", () => {
+    if (!isRecording) {
+        startRecording();
+    }
+});
 
     const recorder = document.querySelector(".recorder");
     const recorderTitle = recorder.querySelector("h1");
