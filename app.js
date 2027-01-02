@@ -165,7 +165,8 @@ let recorderStopped = false;
     stopButton.textContent = "Завершить запись";
 
     recordingControls.append(pauseButton, stopButton);
-
+    pauseButton.addEventListener("click", togglePause);
+    stopButton.addEventListener("click", stopRecording);
     recorder.appendChild(recordingControls);
 
 
