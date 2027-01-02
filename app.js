@@ -201,6 +201,21 @@ async function finishRecordingProcessing() {
             );
         }
 
+
+     
+
+     if (data.received) {
+    alert(
+        "Аудиозапись успешно отправлена на сервер. " +
+        "Распознавание речи пока не подключено."
+    );
+
+    lastRecordingBlob = null;
+    audioChunks = [];
+
+    return;
+}
+
         if (!data.text || !data.text.trim()) {
             throw new Error("Сервер не вернул распознанный текст.");
         }
